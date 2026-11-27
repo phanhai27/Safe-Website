@@ -1,0 +1,155 @@
+import Head from 'next/head';
+import React, { useEffect, useState } from 'react';
+
+function sanitizeBlockedUrl(rawUrl) {
+    if (!rawUrl || typeof rawUrl !== 'string') {
+        return null;
+    }
+
+    const trimmed = rawUrl.trim();
+    if (!trimmed) {
+        return null;
+    }
+
+    try {
+        const parsed = new URL(trimmed);
+        if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return parsed.href;
+        }
+        return null;
+    } catch (e) {
+        // Allow plain hostnames like "microsoftedge.microsoft.com" without a scheme,
+        // while strictly rejecting anything with another scheme (e.g. javascript:, data:).
+        if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) || trimmed.startsWith('//')) {
+            return null;
+        }
+        try {
+            const withHttps = new URL('https://' + trimmed);
+            if (withHttps.hostname && withHttps.hostname.includes('.')) {
+                return withHttps.href;
+            }
+        } catch (err) {
+            return null;
+        }
+        return null;
+    }
+}
+
+export default function BlockedPage() {
+    const [blockedUrl, setBlockedUrl] = useState(null);
+
+    useEffect(() => {
+        if (typeof window === 'undefined') {
+            return;
+        }
+        const params = new URLSearchParams(window.location.search);
+        const rawUrl = params.get('url');
+        setBlockedUrl(sanitizeBlockedUrl(rawUrl));
+    }, []);
+
+    return (
+        <div className="blocked-wrapper">
+            <Head>
+                <meta charSet="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+                <meta name="robots" content="noindex, nofollow" />
+                <title>This Page Is Blocked - SafeWeb.app</title>
+                <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/png" />
+            </Head>
+
+            <main className="blocked-card">
+                <img className="blocked-logo" src="/static/img/icon.png" alt="SafeWeb.app" width={100} height={100} />
+                <h1 className="blocked-title">This Page Is Blocked</h1>
+                <p className="blocked-subtitle">Please contact your administrator.</p>
+
+                {blockedUrl && (
+                    <div className="blocked-url-box">
+                        <span className="blocked-url-label">Blocked URL:</span>
+                        <a className="blocked-url-link" href={blockedUrl} rel="noopener noreferrer">
+                            {blockedUrl}
+                        </a>
+                    </div>
+                )}
+
+                <p className="blocked-footer">
+                    <a href="https://www.safeweb.app" rel="noopener noreferrer">
+                        www.safeweb.app
+                    </a>
+                </p>
+            </main>
+
+            <style jsx>{`
+                .blocked-wrapper {
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: #f8fafc;
+                    padding: 24px;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+                    color: #1e293b;
+                }
+                .blocked-card {
+                    max-width: 600px;
+                    width: 100%;
+                    text-align: center;
+                    background: #ffffff;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 12px;
+                    padding: 48px 32px;
+                    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+                }
+                .blocked-logo {
+                    display: block;
+                    margin: 0 auto 24px;
+                }
+                .blocked-title {
+                    font-size: 36px;
+                    font-weight: 700;
+                    margin: 0 0 12px;
+                    color: #0f172a;
+                }
+                .blocked-subtitle {
+                    font-size: 18px;
+                    color: #475569;
+                    margin: 0 0 24px;
+                }
+                .blocked-url-box {
+                    background: #f1f5f9;
+                    border: 1px solid #cbd5e1;
+                    border-radius: 8px;
+                    padding: 14px 16px;
+                    margin: 0 0 24px;
+                    word-break: break-all;
+                }
+                .blocked-url-label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #64748b;
+                    margin-bottom: 6px;
+                }
+                .blocked-url-link {
+                    color: #2563eb;
+                    font-size: 15px;
+                    text-decoration: underline;
+                }
+                .blocked-url-link:hover {
+                    color: #1d4ed8;
+                }
+                .blocked-footer {
+                    margin: 0;
+                    font-size: 14px;
+                    color: #64748b;
+                }
+                .blocked-footer a {
+                    color: #64748b;
+                    text-decoration: none;
+                }
+                .blocked-footer a:hover {
+                    text-decoration: underline;
+                }
+            `}</style>
+        </div>
+    );
+}
