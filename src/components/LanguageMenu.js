@@ -19,7 +19,7 @@ const LanguageMenu = ({slug}) => {
 				const path = pathname.replace(/\[lang\]/i, lang);
 				const realPath = path.replace(/\[slug\]/i, slug);
 				return (
-					<Link key={index} prefetch={false} href={pathname} as={realPath}>
+					<Link key={index} prefetch={false} href={realPath}>
 						<span className={`${classes.concat(current).join(' ').trim()} language-link d-block`}>{i18next.t(lang)}</span>
 					</Link>
 				);

@@ -2,8 +2,8 @@
 Đây là website giới thiệu về SafeWeb.app. Viết bằng Next.js
 
 # Requirements
-- nodejs version 18.16.0
-- nextjs version 12.3.4
+- nodejs version >= 24.22.1
+- nextjs version 16.x
 
 # Setup
 Copy the `env.example.json` file to `env.json` and change the information in it.

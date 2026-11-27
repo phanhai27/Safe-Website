@@ -5,21 +5,19 @@ export function getSortedLangsData() {
 }
 
 export function getAllLanguageSlugs() {
-	const glob = require('glob')
-	//get all .md files in the posts dir
-	const blogs = glob.sync('posts/**/*.md')
-	//remove path and extension to leave filename only
-	const blogSlugs = blogs.map(file =>
-	  file
-		.replace('posts/','')
-		.replace(/ /g, '-')
-		.slice(0, -3)
-		.trim()
-	)
-	
-	const params = blogSlugs.map((slug) => {
-		const parts = slug.split('/');
-		return { params: { lang: parts[0], slug: parts[1]} };
+	const fs = require('fs');
+	const path = require('path');
+	const postsRoot = path.join(process.cwd(), 'posts');
+	const params = [];
+
+	languages.forEach((lang) => {
+		const langDir = path.join(postsRoot, lang);
+		if (!fs.existsSync(langDir)) return;
+		const files = fs.readdirSync(langDir).filter((file) => file.endsWith('.md'));
+		files.forEach((file) => {
+			const slug = file.replace(/ /g, '-').slice(0, -3).trim();
+			params.push({ params: { lang, slug } });
+		});
 	});
 
 	return params;

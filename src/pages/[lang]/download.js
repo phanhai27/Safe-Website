@@ -69,7 +69,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 <div className="col-2 logo-img d-flex align-items-center pl-5">
                 </div>
                 <div className="col-6 text-right menu-main">
-                    <a className="btn font-weight-bold language-link menu-item"><LanguageMenu/></a>
+                    <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
                 </div>
             </div>
             <div className="row mt-4">

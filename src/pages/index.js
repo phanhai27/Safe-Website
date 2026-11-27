@@ -6,8 +6,9 @@ export default function Home() {
 	const router = useRouter();
 
 	React.useEffect(() => {
-		router.push('/' + i18next.language.substring(0, 2));
-	});
+		const detected = (i18next.language || 'en').substring(0, 2);
+		router.push('/' + detected);
+	}, [router]);
 
 	return null;
 }

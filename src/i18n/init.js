@@ -1,18 +1,18 @@
 import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 
-import { languages, defaultLanguage } from './config';
+import { defaultLanguage } from './config';
+import enDict from '../locales/en/dictionary.json';
+import viDict from '../locales/vi/dictionary.json';
+import zhDict from '../locales/zh/dictionary.json';
+import jaDict from '../locales/ja/dictionary.json';
 
-const locales = Object.assign(
-	{},
-	...Object.keys(languages).map((index) => {
-		return {
-			[languages[index]]: {
-				translations: require('../locales/' + languages[index] + '/dictionary.json'),
-			},
-		};
-	}),
-);
+const locales = {
+	en: { translations: enDict },
+	vi: { translations: viDict },
+	zh: { translations: zhDict },
+	ja: { translations: jaDict },
+};
 
 const detection = {
 	// order and from where user language should be detected

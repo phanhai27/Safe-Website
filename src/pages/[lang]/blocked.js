@@ -1,5 +1,7 @@
 import Head from 'next/head';
 import React, { useEffect, useState } from 'react';
+import { languages } from '../../i18n/config';
+import { getLanguage } from '../../lib/lang';
 
 function sanitizeBlockedUrl(rawUrl) {
     if (!rawUrl || typeof rawUrl !== 'string') {
@@ -78,9 +80,21 @@ export default function BlockedPage() {
                 </p>
             </main>
 
+            <style jsx global>{`
+                html,
+                body,
+                #__next {
+                    margin: 0;
+                    padding: 0;
+                    height: 100%;
+                }
+            `}</style>
             <style jsx>{`
                 .blocked-wrapper {
+                    box-sizing: border-box;
                     min-height: 100vh;
+                    min-height: 100dvh;
+                    width: 100%;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -152,4 +166,19 @@ export default function BlockedPage() {
             `}</style>
         </div>
     );
+}
+
+export async function getStaticPaths() {
+    return {
+        paths: languages.map((lang) => ({ params: { lang } })),
+        fallback: false,
+    };
+}
+
+export async function getStaticProps({ params }) {
+    return {
+        props: {
+            language: getLanguage(params.lang),
+        },
+    };
 }

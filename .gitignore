@@ -36,7 +36,6 @@ sketch
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,react
 .next
-package-lock.json
 out
 # Logs
 logs

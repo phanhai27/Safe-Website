@@ -37,6 +37,7 @@ function generateSitemap () {
     .filter((staticPage) => {
       return ![
         "blog",
+        "blocked.js",
       ].includes(staticPage);
     })
     .map((staticPagePath) => {
@@ -45,9 +46,17 @@ function generateSitemap () {
     });
 
   // get pages in blog directory
-  const glob = require('glob')
-	//get all .md files in the posts dir
-	const blogPages = glob.sync('posts/**/*.md')
+  const postsRoot = path.join(process.cwd(), 'posts');
+  const blogPages = [];
+  languages.forEach((lang) => {
+    const langPostDir = path.join(postsRoot, lang);
+    if (!fs.existsSync(langPostDir)) return;
+    fs.readdirSync(langPostDir)
+      .filter((file) => file.endsWith('.md'))
+      .forEach((file) => {
+        blogPages.push(`posts/${lang}/${file}`);
+      });
+  });
 
   // xml content
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

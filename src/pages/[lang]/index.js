@@ -4,12 +4,13 @@ import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
-import $ from 'jquery';
 
-function IndexPage({ language, homeData, externalUrls }) {
+function IndexPage({ language, homeData, externalUrls, buildYear }) {
     const adminLang = language !== "vi" ? "en" : "vi";
+    const [currentYear, setCurrentYear] = React.useState(buildYear || 2026);
 
     React.useEffect(() => {
+        setCurrentYear(new Date().getFullYear());
         reCaptchaScript();
 
         var aoScript = document.createElement('script');
@@ -18,49 +19,65 @@ function IndexPage({ language, homeData, externalUrls }) {
     
         document.head.appendChild(aoScript);
         aoScript.onload = () => {
-            AOS.init({});
+            if (window.AOS) {
+                window.AOS.init({});
+            }
         };
 
-        var discountScript = document.createElement('script');
-        discountScript.type = 'text/javascript';
-        discountScript.src = "/static/js/discountPopup.js";
-    
-        document.head.appendChild(discountScript);
-        discountScript.onload = () => {
+        const renderFormAlert = (className, text) => {
+            const formEl = document.querySelector("form");
+            if (!formEl) return;
+            const alertDiv = document.createElement("div");
+            alertDiv.className = className;
+            alertDiv.textContent = text;
+            formEl.replaceChildren(alertDiv);
         };
 
-        $("#gocontact").click(function(e){
+        const submitBtn = document.getElementById("gocontact");
+        const handleContactClick = (e) => {
             e.preventDefault();
-            
-            grecaptcha.ready(function() {
-                grecaptcha.execute(ENV.RECAPTCHA_KEY, {action: 'contact'}).then(function(token) {
-                    var formData = {
-                        "fullname": $("#name").val(),
-                        "email": $("#email").val(),
-                        "message": $("#message").val(),
-                        "token": token,
+            if (!window.grecaptcha) return;
+
+            window.grecaptcha.ready(function() {
+                window.grecaptcha.execute(ENV.RECAPTCHA_KEY, {action: 'contact'}).then(function(token) {
+                    const formData = {
+                        fullname: document.getElementById("name")?.value || "",
+                        email: document.getElementById("email")?.value || "",
+                        message: document.getElementById("message")?.value || "",
+                        token: token,
                     };
-                    $.ajax({
-                        type: "POST",
-                        url: "/api/v1/website/contact/submit",
-                        data: JSON.stringify(formData),
-                        contentType: "application/json; charset=utf-8",
-                        dataType: "json",
+                    fetch("/api/v1/website/contact/submit", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json; charset=utf-8" },
+                        body: JSON.stringify(formData),
                     })
-                    .done(function (data) {
+                    .then((res) => {
+                        if (!res.ok) throw new Error("Request failed");
+                        return res.json();
+                    })
+                    .then((data) => {
                         if (data.error == 0) {
-                            $("form").html('<div class="alert alert-success">' + data.message + "</div>");
+                            renderFormAlert("alert alert-success", data.message || "");
                         } else {
-                            $("form").html('<div class="alert alert-danger">' + data.message + "</div>");
+                            renderFormAlert("alert alert-danger", data.message || "");
                         }
                     })
-                    .fail(function (data) {
-                        $("form").html('<div class="alert alert-danger">Could not reach server, please try again later.</div>');
+                    .catch(() => {
+                        renderFormAlert("alert alert-danger", "Could not reach server, please try again later.");
                     });
                 });
             });
-        });
-        
+        };
+
+        if (submitBtn) {
+            submitBtn.addEventListener("click", handleContactClick);
+        }
+
+        return () => {
+            if (submitBtn) {
+                submitBtn.removeEventListener("click", handleContactClick);
+            }
+        };
     }, [])
 
     const stylingImg1 = {
@@ -104,7 +121,7 @@ function IndexPage({ language, homeData, externalUrls }) {
             {/* <link rel="stylesheet" href="/static/font-awesome-4.7.0/css/font-awesome.min.css"/> */}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
             <link rel="stylesheet" href="/static/css/aos.css"></link>
-            <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+            <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         </Head>
 
     <div className="top-lighthouse">
@@ -116,7 +133,7 @@ function IndexPage({ language, homeData, externalUrls }) {
             <div className="col-6 text-right menu-main">
                 <a href={externalUrls.SignUp + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">{homeData.header.button2}</a>
                 <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item">{homeData.header.button1}</a>
-                <a className="btn font-weight-bold language-link menu-item"><LanguageMenu/></a>
+                <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
             </div>
         </div>
     </header>
@@ -328,7 +345,7 @@ function IndexPage({ language, homeData, externalUrls }) {
         <div className="container">
             <div className="row justify-content-between">
             	<div className="col-md-6 text-white align-self-center text-center text-md-left my-2">
-                    Copyright © 2021-2024 SafeWeb.
+                    Copyright © 2021-{currentYear} SafeWeb.
                     <br/>
                     <a href={"/" + language + "/privacy-policy/"}>Privacy Policy</a>, <a href={"/" + language + "/eula/"}>EULA</a>
                 </div>
@@ -385,6 +402,7 @@ export async function getStaticProps({ params }) {
             language: lang,
             homeData: homepageData.data,
             externalUrls: externalUrls,
+            buildYear: new Date().getFullYear(),
 		},
 	};
 }

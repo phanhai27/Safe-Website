@@ -19,7 +19,7 @@ function Blog({ language, blogHead, blogBody}) {
                 <div id="main">
                         {
                             blogBody.posts.map((v, i) => (
-                              <React.Fragment key={Math.random()}>
+                              <React.Fragment key={v.url || i}>
                               <article className="post" key={i}>
                                 <header key={i}>
                                 <div className="title">
