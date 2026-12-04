@@ -39,7 +39,9 @@ function EULAPage({ language, pageData, pageContent }) {
             </header>
             </div>
             <div className="jumbotron jumbotron-fluid">
-                <div dangerouslySetInnerHTML={{__html: content}}/>
+                <div className="container px-4 px-md-5">
+                    <div dangerouslySetInnerHTML={{__html: content}}/>
+                </div>
             </div>
             <style jsx>{`
                 #banner {        
