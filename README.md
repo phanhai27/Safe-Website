@@ -10,3 +10,9 @@ Copy the `env.example.json` file to `env.json` and change the information in it.
 
 # Generate static website (html & sitemap)
 npm run export
+
+# Test local
+```bash
+npm run build
+npx serve out -l 3001
+```

@@ -2,6 +2,7 @@ import Head from 'next/head'
 import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
+import SiteLogo from '../../components/SiteLogo';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
 
@@ -125,12 +126,12 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         </Head>
 
     <div className="top-lighthouse">
-    <header>
-        <div className="row justify-content-between">
-            <div className="col-2 logo-img d-flex align-items-center pl-5 pt-3">
-                <img style={{display: 'block', maxWidth: "200px"}} src="/static/img/logo.png" alt="logo"/>
+    <header className="px-3 px-md-5 py-2">
+        <div className="row align-items-center justify-content-between mx-0">
+            <div className="col-auto logo-img d-flex align-items-center pl-0">
+                <SiteLogo href={"/" + language + "/"} />
             </div>
-            <div className="col-6 text-right menu-main">
+            <div className="col-auto text-right menu-main pr-0">
                 <a href={externalUrls.SignUp + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">{homeData.header.button2}</a>
                 <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item">{homeData.header.button1}</a>
                 <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>

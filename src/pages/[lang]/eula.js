@@ -2,6 +2,7 @@ import Head from 'next/head'
 import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
+import SiteLogo from '../../components/SiteLogo';
 import ENV from '../../../env.json'
 
 function EULAPage({ language, pageData, pageContent }) {
@@ -24,15 +25,12 @@ function EULAPage({ language, pageData, pageContent }) {
                 <link rel="stylesheet" href="/static/css/bootstrap.min.css"/>
             </Head>
             <div className="top-lighthouse">
-            <header>
-                <div className="row justify-content-between">
-                    <div className="col-2 logo-img d-flex align-items-center pl-5 pt-3">
-                        <a href={"/"+language+"/"}>
-                            <img style={{display: 'block', maxWidth: "200px"}} src="/static/img/logo.png" alt="logo"/>
-                        </a>
-                        
+            <header className="px-3 px-md-5 py-2">
+                <div className="row align-items-center justify-content-between mx-0">
+                    <div className="col-auto logo-img d-flex align-items-center pl-0">
+                        <SiteLogo href={"/" + language + "/"} />
                     </div>
-                    <div className="col-6 text-right menu-main">
+                    <div className="col-auto text-right menu-main pr-0">
                     <a href={ENV.SIGN_UP_URL} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">Sign up</a>
                         <a href={ENV.SIGN_IN_URL} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item">Sign in</a>
                         <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
