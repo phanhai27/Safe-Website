@@ -52,7 +52,7 @@
 				event.preventDefault();
 
 				// Not visible?
-					if (!$search.hasClass('visible')) {
+					if ($search.length && !$search.hasClass('visible')) {
 
 						// Reset form.
 							$search[0].reset();

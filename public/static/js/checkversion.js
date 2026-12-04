@@ -1,30 +1,38 @@
-$(document).ready(function(){
-	let urlAPI = 'https://safeweb.app/api/v1/version/list';
-	let pathName = window.location.pathname;
-	let subPath = pathName.split('/');
-	let lang = subPath[1];
-	let verLang = 'Version';
-	switch(lang) {
-		case 'vi':
-		  verLang = 'Phiên bản';
-		  break;
-		case 'zh':
-		  verLang = '版本';
-		  break;
-		case 'ja':
-		  verLang = 'バージョン';
-		  break;
-		default:
-		  verLang = 'Version';
+(function () {
+	function updateWindowsVersion() {
+		const dlinkSmall = document.querySelector('#dlink small');
+		if (!dlinkSmall) return;
+
+		const lang = window.location.pathname.split('/')[1];
+		const langLabels = {
+			vi: 'Phiên bản',
+			zh: '版本',
+			ja: 'バージョン',
+		};
+		const verLang = langLabels[lang] || 'Version';
+
+		fetch('/api/v1/version/list')
+			.then(function (res) {
+				if (!res.ok) throw new Error('Request failed');
+				return res.json();
+			})
+			.then(function (data) {
+				if (!data || !Array.isArray(data.list)) return;
+				const winItem = data.list.find(function (item) {
+					return item && item.platform === 'windows' && item.version;
+				});
+				if (winItem) {
+					dlinkSmall.textContent = verLang + ' ' + winItem.version;
+				}
+			})
+			.catch(function () {
+				// Keep fallback version text from static locale data on network/API failure.
+			});
 	}
 
-    $.getJSON(urlAPI, function(data) {
-		$.each(data.list, function(key,value) {
-			
-			if (value.platform == `windows`) {
-				// $('#dlink').attr("href", `/download/SafeApp-v${value.version}-setup.exe`);
-				$("#dlink small").text(`${verLang} ${value.version}`);
-			}
-		  });
-    });
-});
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', updateWindowsVersion);
+	} else {
+		updateWindowsVersion();
+	}
+})();
