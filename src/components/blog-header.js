@@ -3,20 +3,16 @@ import LanguageMenu from './LanguageMenu';
 export default function BlogHeader ({lang, slug, menu}) {
     return (
             <header className="d-flex top-lighthouse" id="header">
-              <a className="d-block pl-4 blog-logo" href={"/" + lang}><img src="/static/img/icon.png" alt="logo" width="30" height="30"/></a>
-              <a className="d-block menu-text-white"  href={"/" + lang + "/blog"}>{menu}</a>
-              <div><LanguageMenu slug={slug}/></div>
+              <a className="d-block blog-logo" href={"/" + lang}><img src="/static/img/icon.png" alt="logo" width="30" height="30"/></a>
+              <a className="blog-list-btn" href={"/" + lang + "/blog"} aria-label={menu}>
+                <i className="fa-solid fa-list" aria-hidden="true"></i>
+                <span>{menu}</span>
+              </a>
+              <div className="blog-lang-wrapper"><LanguageMenu slug={slug}/></div>
 
               <style jsx>{`
                 .top-lighthouse {
                     background: #26314a
-                }
-                .menu-text-white {
-                  color: #ffffff
-                }
-                .blog-logo {
-                  display: flex;
-                  align-items: center
                 }
                 `}</style>
             </header>

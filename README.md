@@ -9,7 +9,9 @@
 Copy the `env.example.json` file to `env.json` and change the information in it.
 
 # Generate static website (html & sitemap)
+```bash
 npm run export
+```
 
 # Test local
 ```bash
