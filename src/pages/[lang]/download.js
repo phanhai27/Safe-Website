@@ -15,26 +15,8 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
         checkversion.onload = () => { };
     }, [])
 
-    const stylingUp = {
-        visibility: "visible",
-        animationDuration: "2s",
-        animationDelay: "0.2s",
-        animationName: "fadeInUp"
-    }
-    const stylingLeft = {
-        visibility: "visible",
-        animationDuration: "2s",
-        animationDelay: "0.2s",
-        animationName: "fadeInLeft"
-    }
-
-    const stylingLogo = {
-        width: "100%",
-        maxWidth: "50px"
-    }
-
     return (
-        <div>
+        <div className="download-page">
             <Head>
                 <meta charSet="UTF-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -65,40 +47,276 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 <JQueryLib />
                 <BootstrapLib />
             </Head>
-            <div className="row justify-content-between">
-                <div className="col-2 logo-img d-flex align-items-center pl-5">
-                </div>
-                <div className="col-6 text-right menu-main">
-                    <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
-                </div>
+            <div className="top-lighthouse">
+                <header className="px-3 px-md-5 py-2">
+                    <div className="row align-items-center justify-content-between mx-0">
+                        <div className="col-auto logo-img d-flex align-items-center pl-0">
+                            <a className="d-inline-flex align-items-center" href={"/" + language + "/"} aria-label="SafeWeb Home">
+                                <img src="/static/img/icon.png" alt="SafeWeb" width="30" height="30" />
+                            </a>
+                        </div>
+                        <div className="col-auto text-right menu-main pr-0">
+                            <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
+                        </div>
+                    </div>
+                </header>
             </div>
-            <div className="row mt-4">
-                <div style={{ width: "100%", maxWidth: "350px", margin: "auto", }}><a className="d-block text-center" href={"/" + language}><img src="/static/img/icon.png" alt="logo" style={stylingLogo} /></a></div>
+            <main className="download-main">
+                <section className="download-card">
+                    <div className="os-badge">
+                        <i className="fa fa-windows" aria-hidden="true"></i>
+                        <span>{downloadData.windows.supports}</span>
+                    </div>
 
-                <div className="col-md-12 mt-3">
-                    <div className="wow fadeInUp animated" data-wow-duration="2s" data-wow-delay="0.2s" style={stylingUp}>
-                        <h2>{downloadData.heading}</h2>
-                        <p> {downloadData.message} </p>
+                    <h1 className="download-title">{downloadData.heading}</h1>
+                    <p className="download-subtitle">{downloadData.message}</p>
+
+                    <div className="download-actions">
+                        <a
+                            id="dlink"
+                            href={ENV.BASE_URL + "/download/SafeWeb-setup.exe"}
+                            className="dl-primary-btn"
+                        >
+                            <i className="fa fa-windows dl-primary-icon" aria-hidden="true"></i>
+                            <span className="dl-primary-text">
+                                <span className="dl-primary-label">Download</span>
+                                <small className="dl-primary-version">{downloadData.windows.version}</small>
+                            </span>
+                        </a>
+
+                        <a
+                            id="help"
+                            href={"/" + language + downloadData.instruction.url}
+                            className="dl-secondary-btn"
+                        >
+                            <i className="fa fa-question-circle" aria-hidden="true"></i>
+                            <span>{downloadData.instruction.message1}</span>
+                        </a>
                     </div>
-                    <div className="buttons">
-                        <a id="dlink" href={ENV.BASE_URL + "/download/SafeWeb-setup.exe"} className="btn btn-info btn-lg" data-wow-duration="2s" data-wow-delay="0.2s" style={stylingLeft}><i className="fa fa-windows fa-2x"></i> Download<br /> <small>{downloadData.windows.version}</small></a>
+
+                    <div className="download-divider" />
+
+                    <div className="browser-section">
+                        <p className="browser-label">{downloadData.browser.message1}</p>
+                        <div className="browser-list">
+                            <span className="browser-chip">
+                                <i className="fa fa-firefox" aria-hidden="true"></i>
+                                <span>{downloadData.firefox.version}</span>
+                            </span>
+                            <span className="browser-chip">
+                                <i className="fa fa-edge" aria-hidden="true"></i>
+                                <span>{downloadData.edge.version}</span>
+                            </span>
+                            <span className="browser-chip">
+                                <i className="fa fa-chrome" aria-hidden="true"></i>
+                                <span>{downloadData.chrome.version}</span>
+                            </span>
+                            <span className="browser-chip">
+                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.9 6.7c.5.85.46 1.9-.05 2.75l-3.4 5.8c-.45.76-1.22 1.2-2.05 1.2s-1.6-.44-2.05-1.2L5.9 11.45c-.48-.82-.2-1.88.62-2.36.82-.48 1.88-.2 2.36.62l2.52 4.3 2.52-4.3c.32-.55.88-.88 1.48-.88.58 0 1.15.3 1.5.87z"/>
+                                </svg>
+                                <span>Vivaldi</span>
+                            </span>
+                            <span className="browser-chip">
+                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+                                    <path d="M19.8 6.2l.7-1.9-2-.7-1.4.8C15.7 3.5 13.9 3 12 3s-3.7.5-5.1 1.4l-1.4-.8-2 .7.7 1.9C3.4 7.6 3 9.2 3 11c0 4.5 3.6 8.5 8.1 10.6.6.3 1.2.3 1.8 0C17.4 19.5 21 15.5 21 11c0-1.8-.4-3.4-1.2-4.8zM12 6.2c1.8 0 3.3.7 4.4 1.8l-1.2 1.4-2.1-.6L12 10.2l-1.1-1.4-2.1.6-1.2-1.4C8.7 6.9 10.2 6.2 12 6.2zm-3.8 4.4l2.2.7-.8 1.6-1.9-.6.5-1.7zm7.6 0l.5 1.7-1.9.6-.8-1.6 2.2-.7zM12 13.4l1.5 1.1-.6 1.8h-1.8l-.6-1.8 1.5-1.1zm0 3.7l1.8.8-1.8 1.5-1.8-1.5 1.8-.8z"/>
+                                </svg>
+                                <span>Brave</span>
+                            </span>
+                        </div>
                     </div>
-                    <br/>
-                    <div className="wow fadeInUp animated" data-wow-duration="2s" data-wow-delay="0.2s" style={stylingUp}>
-                        <p>{downloadData.windows.supports}</p>
-                        <p> {downloadData.browser.message1}:
-                        &nbsp;<i className="fa fa-firefox"></i> <small>{downloadData.firefox.version}</small>,
-                        &nbsp;<i className="fa fa-edge"></i> <small>{downloadData.edge.version}</small>,
-                        &nbsp;<i className="fa fa-chrome"></i> <small>{downloadData.chrome.version}</small>,
-                        &nbsp;<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true" style={{ verticalAlign: '-0.125em', display: 'inline-block' }}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.9 6.7c.5.85.46 1.9-.05 2.75l-3.4 5.8c-.45.76-1.22 1.2-2.05 1.2s-1.6-.44-2.05-1.2L5.9 11.45c-.48-.82-.2-1.88.62-2.36.82-.48 1.88-.2 2.36.62l2.52 4.3 2.52-4.3c.32-.55.88-.88 1.48-.88.58 0 1.15.3 1.5.87z"/></svg> <small>Vivaldi</small>,
-                        &nbsp;<svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" fillRule="evenodd" aria-hidden="true" style={{ verticalAlign: '-0.125em', display: 'inline-block' }}><path d="M19.8 6.2l.7-1.9-2-.7-1.4.8C15.7 3.5 13.9 3 12 3s-3.7.5-5.1 1.4l-1.4-.8-2 .7.7 1.9C3.4 7.6 3 9.2 3 11c0 4.5 3.6 8.5 8.1 10.6.6.3 1.2.3 1.8 0C17.4 19.5 21 15.5 21 11c0-1.8-.4-3.4-1.2-4.8zM12 6.2c1.8 0 3.3.7 4.4 1.8l-1.2 1.4-2.1-.6L12 10.2l-1.1-1.4-2.1.6-1.2-1.4C8.7 6.9 10.2 6.2 12 6.2zm-3.8 4.4l2.2.7-.8 1.6-1.9-.6.5-1.7zm7.6 0l.5 1.7-1.9.6-.8-1.6 2.2-.7zM12 13.4l1.5 1.1-.6 1.8h-1.8l-.6-1.8 1.5-1.1zm0 3.7l1.8.8-1.8 1.5-1.8-1.5 1.8-.8z"/></svg> <small>Brave</small>
-                        </p>
-                    </div>
-                    <div className="buttons">
-                        <a id="help" href={ENV.BASE_URL + "/" + language + downloadData.instruction.url} className="btn btn-outline-warning" data-wow-duration="2s" data-wow-delay="0.2s" style={stylingLeft}><i className="fa fa-question-circle fa-2x"></i> {downloadData.instruction.message1}</a>
-                    </div>
-                </div>
-            </div>
+                </section>
+            </main>
+            <style jsx>{`
+                .download-page {
+                    min-height: 100vh;
+                    display: flex;
+                    flex-direction: column;
+                    background:
+                        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 255, 173, 0.08), transparent 65%),
+                        #152242;
+                }
+                .top-lighthouse {
+                    background: #26314a;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                }
+                .download-main {
+                    flex: 1;
+                    display: flex;
+                    justify-content: center;
+                    align-items: flex-start;
+                    padding: clamp(2.5rem, 9vh, 6rem) 1.25rem 3.5rem;
+                }
+                .download-card {
+                    width: 100%;
+                    max-width: 560px;
+                    background: rgba(38, 49, 74, 0.72);
+                    border: 1px solid rgba(255, 255, 255, 0.09);
+                    border-radius: 18px;
+                    padding: 2.75rem 2.5rem 2.25rem;
+                    text-align: center;
+                    box-shadow: 0 20px 50px rgba(8, 14, 30, 0.45);
+                }
+                .os-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    padding: 0.35rem 0.9rem;
+                    border-radius: 999px;
+                    background: rgba(0, 255, 173, 0.1);
+                    border: 1px solid rgba(0, 255, 173, 0.25);
+                    color: #00ffad;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    margin-bottom: 1.25rem;
+                }
+                .download-title {
+                    color: #ffffff;
+                    font-size: 2.125rem;
+                    font-weight: 700;
+                    letter-spacing: -0.02em;
+                    line-height: 1.25;
+                    margin: 0 0 0.65rem;
+                }
+                .download-subtitle {
+                    color: #b4c0d8;
+                    font-size: 1.05rem;
+                    line-height: 1.6;
+                    margin: 0 auto 2rem;
+                    max-width: 440px;
+                }
+                .download-actions {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    gap: 0.85rem;
+                }
+                .dl-primary-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.9rem;
+                    width: 100%;
+                    max-width: 320px;
+                    padding: 0.9rem 1.75rem;
+                    border-radius: 12px;
+                    background: #00ffad;
+                    color: #152242;
+                    text-decoration: none;
+                    font-weight: 700;
+                    box-shadow: 0 10px 24px rgba(0, 255, 173, 0.22);
+                    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+                }
+                .dl-primary-btn:hover,
+                .dl-primary-btn:focus {
+                    background: #20ffb8;
+                    color: #152242;
+                    text-decoration: none;
+                    transform: translateY(-2px);
+                    box-shadow: 0 14px 28px rgba(0, 255, 173, 0.3);
+                }
+                .dl-primary-icon {
+                    font-size: 1.75rem;
+                    line-height: 1;
+                }
+                .dl-primary-text {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    line-height: 1.2;
+                }
+                .dl-primary-label {
+                    font-size: 1.1rem;
+                    letter-spacing: 0.03em;
+                    text-transform: uppercase;
+                }
+                .dl-primary-version {
+                    font-size: 0.82rem;
+                    font-weight: 600;
+                    opacity: 0.8;
+                    margin-top: 2px;
+                }
+                .dl-secondary-btn {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.55rem;
+                    width: 100%;
+                    max-width: 320px;
+                    padding: 0.7rem 1.5rem;
+                    border-radius: 12px;
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.16);
+                    color: #e2e8f5;
+                    font-size: 0.95rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+                }
+                .dl-secondary-btn:hover,
+                .dl-secondary-btn:focus {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-color: rgba(255, 255, 255, 0.32);
+                    color: #ffffff;
+                    text-decoration: none;
+                }
+                .dl-secondary-btn i {
+                    font-size: 1.15rem;
+                    color: #00ffad;
+                }
+                .download-divider {
+                    height: 1px;
+                    background: rgba(255, 255, 255, 0.08);
+                    margin: 2rem 0 1.5rem;
+                }
+                .browser-label {
+                    color: #8f9db8;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                    margin: 0 0 0.85rem;
+                }
+                .browser-list {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 0.5rem;
+                }
+                .browser-chip {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.4rem;
+                    padding: 0.38rem 0.8rem;
+                    border-radius: 999px;
+                    background: rgba(21, 34, 66, 0.7);
+                    border: 1px solid rgba(255, 255, 255, 0.08);
+                    color: #d6dfef;
+                    font-size: 0.85rem;
+                    font-weight: 500;
+                }
+                @media (max-width: 575.98px) {
+                    .download-main {
+                        padding: 1.75rem 1rem 2.5rem;
+                    }
+                    .download-card {
+                        padding: 2rem 1.35rem 1.75rem;
+                        border-radius: 14px;
+                    }
+                    .download-title {
+                        font-size: 1.6rem;
+                    }
+                    .download-subtitle {
+                        font-size: 0.95rem;
+                        margin-bottom: 1.5rem;
+                    }
+                    .dl-primary-btn,
+                    .dl-secondary-btn {
+                        max-width: 100%;
+                    }
+                    .download-divider {
+                        margin: 1.5rem 0 1.25rem;
+                    }
+                }
+            `}</style>
         </div>
     )
 }

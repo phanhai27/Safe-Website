@@ -42,7 +42,14 @@ body {
 
 .language-link {
     padding: 5px 10px;
-    color: #ffffff
+    color: #ffffff;
+    text-decoration: none
+}
+.language-link a,
+.language-link a:hover,
+.language-link a:focus,
+.language-link a:active {
+    text-decoration: none
 }
 .text-blue-600.language-link {
     padding:  5px 10px;
