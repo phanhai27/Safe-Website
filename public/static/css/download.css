@@ -1,5 +1,6 @@
 body {
-  background-color: #152242
+  background-color: var(--sw-bg-page, #152242);
+  color: var(--sw-text-primary, #ffffff);
 }
 
 .padding {

@@ -2,6 +2,7 @@ import Head from 'next/head'
 import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
+import ThemeToggle from '../../components/ThemeToggle';
 import ENV from '../../../env.json'
 
 function DownloadPage({ language, downloadData, htmlMeta }) {
@@ -52,6 +53,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                         </a>
                     </div>
                     <div className="menu-main">
+                        <ThemeToggle lang={language} />
                         <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
                     </div>
                 </header>
@@ -129,17 +131,17 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     overflow-x: hidden;
                     display: flex;
                     flex-direction: column;
-                    background:
-                        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 255, 173, 0.08), transparent 65%),
-                        #152242;
+                    background: var(--sw-download-bg, #152242);
+                    color: var(--sw-text-primary, #e2e8f0);
+                    transition: background-color 0.2s ease, color 0.2s ease;
                 }
                 .download-page,
                 .download-page :global(*) {
                     box-sizing: border-box;
                 }
                 .top-lighthouse {
-                    background: #26314a;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                    background: var(--sw-header-bg, #26314a);
+                    border-bottom: 1px solid var(--sw-header-border, rgba(255, 255, 255, 0.06));
                 }
                 .download-header-inner {
                     display: flex;
@@ -163,6 +165,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     display: flex;
                     align-items: center;
                     justify-content: flex-end;
+                    gap: 0.5rem;
                     min-width: 0;
                 }
                 .download-main {
@@ -175,12 +178,12 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 .download-card {
                     width: 100%;
                     max-width: 560px;
-                    background: rgba(38, 49, 74, 0.72);
-                    border: 1px solid rgba(255, 255, 255, 0.09);
+                    background: var(--sw-download-card-bg, rgba(38, 49, 74, 0.72));
+                    border: 1px solid var(--sw-download-card-border, rgba(255, 255, 255, 0.09));
                     border-radius: 18px;
                     padding: 2.75rem 2.5rem 2.25rem;
                     text-align: center;
-                    box-shadow: 0 20px 50px rgba(8, 14, 30, 0.45);
+                    box-shadow: var(--sw-download-card-shadow, 0 20px 50px rgba(8, 14, 30, 0.45));
                 }
                 .os-badge {
                     display: inline-flex;
@@ -188,15 +191,15 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     gap: 0.45rem;
                     padding: 0.35rem 0.9rem;
                     border-radius: 999px;
-                    background: rgba(0, 255, 173, 0.1);
-                    border: 1px solid rgba(0, 255, 173, 0.25);
-                    color: #00ffad;
+                    background: var(--sw-download-badge-bg, rgba(0, 255, 173, 0.1));
+                    border: 1px solid var(--sw-download-badge-border, rgba(0, 255, 173, 0.25));
+                    color: var(--sw-download-badge-text, #00ffad);
                     font-size: 0.85rem;
                     font-weight: 600;
                     margin-bottom: 1.25rem;
                 }
                 .download-title {
-                    color: #ffffff;
+                    color: var(--sw-text-heading, #ffffff);
                     font-size: 2.125rem;
                     font-weight: 700;
                     letter-spacing: -0.02em;
@@ -204,7 +207,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     margin: 0 0 0.65rem;
                 }
                 .download-subtitle {
-                    color: #b4c0d8;
+                    color: var(--sw-text-secondary, #b4c0d8);
                     font-size: 1.05rem;
                     line-height: 1.6;
                     margin: 0 auto 2rem;
@@ -225,8 +228,8 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     max-width: 320px;
                     padding: 0.9rem 1.75rem;
                     border-radius: 12px;
-                    background: #00ffad;
-                    color: #152242;
+                    background: var(--sw-accent, #00ffad);
+                    color: var(--sw-accent-ink, #152242);
                     text-decoration: none;
                     font-weight: 700;
                     box-shadow: 0 10px 24px rgba(0, 255, 173, 0.22);
@@ -234,8 +237,8 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 }
                 .dl-primary-btn:hover,
                 .dl-primary-btn:focus {
-                    background: #20ffb8;
-                    color: #152242;
+                    background: var(--sw-accent-hover, #20ffb8);
+                    color: var(--sw-accent-ink, #152242);
                     text-decoration: none;
                     transform: translateY(-2px);
                     box-shadow: 0 14px 28px rgba(0, 255, 173, 0.3);
@@ -270,9 +273,9 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     max-width: 320px;
                     padding: 0.7rem 1.5rem;
                     border-radius: 12px;
-                    background: rgba(255, 255, 255, 0.04);
-                    border: 1px solid rgba(255, 255, 255, 0.16);
-                    color: #e2e8f5;
+                    background: var(--sw-download-secondary-bg, rgba(255, 255, 255, 0.04));
+                    border: 1px solid var(--sw-download-secondary-border, rgba(255, 255, 255, 0.16));
+                    color: var(--sw-download-secondary-text, #e2e8f5);
                     font-size: 0.95rem;
                     font-weight: 600;
                     text-decoration: none;
@@ -280,22 +283,22 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 }
                 .dl-secondary-btn:hover,
                 .dl-secondary-btn:focus {
-                    background: rgba(255, 255, 255, 0.1);
-                    border-color: rgba(255, 255, 255, 0.32);
-                    color: #ffffff;
+                    background: var(--sw-download-secondary-hover-bg, rgba(255, 255, 255, 0.1));
+                    border-color: var(--sw-download-secondary-hover-border, rgba(255, 255, 255, 0.32));
+                    color: var(--sw-text-heading, #ffffff);
                     text-decoration: none;
                 }
                 .dl-secondary-btn i {
                     font-size: 1.15rem;
-                    color: #00ffad;
+                    color: var(--sw-download-secondary-icon, #00ffad);
                 }
                 .download-divider {
                     height: 1px;
-                    background: rgba(255, 255, 255, 0.08);
+                    background: var(--sw-border, rgba(255, 255, 255, 0.08));
                     margin: 2rem 0 1.5rem;
                 }
                 .browser-label {
-                    color: #8f9db8;
+                    color: var(--sw-text-muted, #8f9db8);
                     font-size: 0.85rem;
                     font-weight: 500;
                     margin: 0 0 0.85rem;
@@ -312,9 +315,9 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     gap: 0.4rem;
                     padding: 0.38rem 0.8rem;
                     border-radius: 999px;
-                    background: rgba(21, 34, 66, 0.7);
-                    border: 1px solid rgba(255, 255, 255, 0.08);
-                    color: #d6dfef;
+                    background: var(--sw-download-chip-bg, rgba(21, 34, 66, 0.7));
+                    border: 1px solid var(--sw-download-chip-border, rgba(255, 255, 255, 0.08));
+                    color: var(--sw-download-chip-text, #d6dfef);
                     font-size: 0.85rem;
                     font-weight: 500;
                 }

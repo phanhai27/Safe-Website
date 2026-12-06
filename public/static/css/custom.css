@@ -85,11 +85,11 @@ button {
 }
 
 #feature-first {
-    background: linear-gradient(168deg, #ffffff 55%, #00FFAD 0);
+    background: var(--sw-feature-first-bg, linear-gradient(168deg, #ffffff 55%, #00FFAD 0));
 }
 
 #feature-last {
-    background: #00FFAD;
+    background: var(--sw-feature-last-bg, #00FFAD);
 }
 
 /********** price table **********/
@@ -99,8 +99,8 @@ button {
 }
 
 #price-table__premium {
-    background: #192440;
-    color: #ffffff;
+    background: var(--sw-price-premium-bg, #192440);
+    color: var(--sw-price-premium-text, #ffffff);
 }
 
 #price-table ul li {
@@ -130,7 +130,7 @@ button {
 
 /********** copyright **********/
 #copyright {
-    background: #192440;
+    background: var(--sw-footer-bg, #192440);
     padding: 2rem 3rem;
 }
 

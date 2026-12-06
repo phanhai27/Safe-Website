@@ -12,7 +12,7 @@ function Blog({ language, blogHead, blogBody}) {
   });
 
     return (
-        <div>
+        <div className="blog-page-shell">
           <BlogHeadMeta postData={blogHead} lang={language}/>
             <div id="wrapper">
               <BlogHeader lang={language} menu={blogHead.menu}/>

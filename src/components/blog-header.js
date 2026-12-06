@@ -1,4 +1,5 @@
 import LanguageMenu from './LanguageMenu';
+import ThemeToggle from './ThemeToggle';
 
 export default function BlogHeader ({lang, slug, menu}) {
     return (
@@ -8,11 +9,20 @@ export default function BlogHeader ({lang, slug, menu}) {
                 <i className="fa-solid fa-list" aria-hidden="true"></i>
                 <span>{menu}</span>
               </a>
-              <div className="blog-lang-wrapper"><LanguageMenu slug={slug}/></div>
+              <div className="blog-header-actions">
+                <ThemeToggle lang={lang} />
+                <div className="blog-lang-wrapper"><LanguageMenu slug={slug}/></div>
+              </div>
 
               <style jsx>{`
                 .top-lighthouse {
-                    background: #26314a
+                    background: var(--sw-header-bg, #26314a);
+                }
+                .blog-header-actions {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.6rem;
+                    margin-left: auto;
                 }
                 `}</style>
             </header>

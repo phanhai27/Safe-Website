@@ -3,6 +3,7 @@ import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
 import SiteLogo from '../../components/SiteLogo';
+import ThemeToggle from '../../components/ThemeToggle';
 import ENV from '../../../env.json'
 
 function EULAPage({ language, pageData, pageContent }) {
@@ -13,7 +14,7 @@ function EULAPage({ language, pageData, pageContent }) {
       });
     var content = md.render(pageContent);
     return (
-        <div>
+        <div className="legal-page">
             <Head>
                 <meta charSet="UTF-8" />
                 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
@@ -33,6 +34,7 @@ function EULAPage({ language, pageData, pageContent }) {
                     <div className="col-auto text-right menu-main pr-0">
                     <a href={ENV.SIGN_UP_URL} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">Sign up</a>
                         <a href={ENV.SIGN_IN_URL} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item">Sign in</a>
+                        <span className="d-inline-flex align-items-center mx-1"><ThemeToggle lang={language} /></span>
                         <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
                     </div>
                 </div>
@@ -48,7 +50,7 @@ function EULAPage({ language, pageData, pageContent }) {
                     background: url('/static/img/banner-bk.jpg');
                 }
                 .top-lighthouse {
-                    background: #26314a
+                    background: var(--sw-header-bg, #26314a);
                 }
                 @media screen and (max-width: 992px) {
                     .menu-main {

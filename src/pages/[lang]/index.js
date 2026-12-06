@@ -3,6 +3,7 @@ import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
 import SiteLogo from '../../components/SiteLogo';
+import ThemeToggle from '../../components/ThemeToggle';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
 
@@ -137,6 +138,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item signIn">{homeData.header.button1}</a>
             </div>
             <div className="header-lang">
+                <ThemeToggle lang={language} />
                 <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
             </div>
         </div>
@@ -162,7 +164,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         background: url('/static/img/banner-bk.jpg');
     }
     .top-lighthouse {
-        background: #26314a
+        background: var(--sw-header-bg, #26314a);
     }
     .home-header-inner {
         display: flex;
@@ -186,6 +188,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
     .header-lang {
         display: flex;
         align-items: center;
+        gap: 0.5rem;
         order: 3;
     }
     .header-lang > :global(.language-link) {

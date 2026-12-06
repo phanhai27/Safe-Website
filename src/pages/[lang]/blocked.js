@@ -98,20 +98,21 @@ export default function BlockedPage() {
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    background: #f8fafc;
+                    background: var(--sw-blocked-bg, #f8fafc);
                     padding: 24px;
                     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-                    color: #1e293b;
+                    color: var(--sw-text-primary, #1e293b);
+                    transition: background-color 0.2s ease, color 0.2s ease;
                 }
                 .blocked-card {
                     max-width: 600px;
                     width: 100%;
                     text-align: center;
-                    background: #ffffff;
-                    border: 1px solid #e2e8f0;
+                    background: var(--sw-blocked-card-bg, #ffffff);
+                    border: 1px solid var(--sw-blocked-card-border, #e2e8f0);
                     border-radius: 12px;
                     padding: 48px 32px;
-                    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+                    box-shadow: var(--sw-card-shadow, 0 4px 20px rgba(15, 23, 42, 0.06));
                 }
                 .blocked-logo {
                     display: block;
@@ -121,16 +122,16 @@ export default function BlockedPage() {
                     font-size: 36px;
                     font-weight: 700;
                     margin: 0 0 12px;
-                    color: #0f172a;
+                    color: var(--sw-text-heading, #0f172a);
                 }
                 .blocked-subtitle {
                     font-size: 18px;
-                    color: #475569;
+                    color: var(--sw-text-secondary, #475569);
                     margin: 0 0 24px;
                 }
                 .blocked-url-box {
-                    background: #f1f5f9;
-                    border: 1px solid #cbd5e1;
+                    background: var(--sw-blocked-url-bg, #f1f5f9);
+                    border: 1px solid var(--sw-blocked-url-border, #cbd5e1);
                     border-radius: 8px;
                     padding: 14px 16px;
                     margin: 0 0 24px;
@@ -140,24 +141,24 @@ export default function BlockedPage() {
                     display: block;
                     font-size: 13px;
                     font-weight: 600;
-                    color: #64748b;
+                    color: var(--sw-text-muted, #64748b);
                     margin-bottom: 6px;
                 }
                 .blocked-url-link {
-                    color: #2563eb;
+                    color: var(--sw-link, #2563eb);
                     font-size: 15px;
                     text-decoration: underline;
                 }
                 .blocked-url-link:hover {
-                    color: #1d4ed8;
+                    color: var(--sw-link-hover, #1d4ed8);
                 }
                 .blocked-footer {
                     margin: 0;
                     font-size: 14px;
-                    color: #64748b;
+                    color: var(--sw-text-muted, #64748b);
                 }
                 .blocked-footer a {
-                    color: #64748b;
+                    color: var(--sw-text-muted, #64748b);
                     text-decoration: none;
                 }
                 .blocked-footer a:hover {

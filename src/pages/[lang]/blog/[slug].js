@@ -12,7 +12,7 @@ export default function ({ language, slug, postMeta, postData, menu }) {
     });
 
     return (
-        <div style={{background: "#152242"}} >
+        <div className="blog-page-shell">
           <BlogHeadMeta postData={postMeta} lang={language}/>
           <div id="wrapper">
             <BlogHeader lang={language} menu={menu} slug={slug}/>
