@@ -66,6 +66,7 @@ button {
 
 #banner {
     background-size: cover;
+    background-position: center;
 }
 
 /********** banner **********/
@@ -109,6 +110,7 @@ button {
 /********** contact **********/
 #contact {
     background-size: cover;
+    background-position: center;
 }
 
 #contact ul li {
@@ -156,7 +158,14 @@ button {
 
 .language-link {
     padding: 5px 10px;
-    color: #ffffff
+    color: #ffffff;
+    text-decoration: none;
+}
+.language-link a,
+.language-link a:hover,
+.language-link a:focus,
+.language-link a:active {
+    text-decoration: none;
 }
 .text-blue-600.language-link {
     padding:  5px 10px;
@@ -206,8 +215,27 @@ button {
 
 
 /********** RWD **********/
-@media (max-width: 575px) {
+@media (max-width: 991.98px) {
+    h2 {
+        font-size: 2.2rem !important;
+    }
     #banner h1 {
-        font-size: 3.6rem;
+        font-size: 3rem;
+    }
+    #price-table .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    h2 {
+        font-size: 1.75rem !important;
+    }
+    #banner h1 {
+        font-size: 2.2rem;
+        line-height: 1.25;
+    }
+    #copyright {
+        padding: 1.5rem 1rem;
     }
 }

@@ -1,13 +1,12 @@
 import Head from 'next/head'
 import React from 'react'
 import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
-import JQueryLib from '../../components/jquery-lib';
-import BootstrapLib from '../../components/bootstrap-lib';
 import LanguageMenu from '../../components/LanguageMenu';
 import ENV from '../../../env.json'
 
 function DownloadPage({ language, downloadData, htmlMeta }) {
     React.useEffect(() => {
+        document.body.classList.remove('single', 'is-preload');
         var checkversion = document.createElement('script');
         checkversion.type = 'text/javascript';
         checkversion.src = '/static/js/checkversion.js'
@@ -19,7 +18,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
         <div className="download-page">
             <Head>
                 <meta charSet="UTF-8" />
-                <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+                <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
                 <title>{downloadData.title}</title>
 
                 <meta name="description" content={htmlMeta.meta.description} />
@@ -44,20 +43,16 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                 <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
                 <link rel="stylesheet" href="/static/font-awesome-4.7.0/css/font-awesome.min.css" />
                 <link rel="stylesheet" href="/static/css/download.css" />
-                <JQueryLib />
-                <BootstrapLib />
             </Head>
             <div className="top-lighthouse">
-                <header className="px-3 px-md-5 py-2">
-                    <div className="row align-items-center justify-content-between mx-0">
-                        <div className="col-auto logo-img d-flex align-items-center pl-0">
-                            <a className="d-inline-flex align-items-center" href={"/" + language + "/"} aria-label="SafeWeb Home">
-                                <img src="/static/img/icon.png" alt="SafeWeb" width="30" height="30" />
-                            </a>
-                        </div>
-                        <div className="col-auto text-right menu-main pr-0">
-                            <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
-                        </div>
+                <header className="download-header-inner">
+                    <div className="logo-img">
+                        <a className="download-logo-link" href={"/" + language + "/"} aria-label="SafeWeb Home">
+                            <img src="/static/img/icon.png" alt="SafeWeb" width="30" height="30" />
+                        </a>
+                    </div>
+                    <div className="menu-main">
+                        <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
                     </div>
                 </header>
             </div>
@@ -130,15 +125,45 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
             <style jsx>{`
                 .download-page {
                     min-height: 100vh;
+                    width: 100%;
+                    overflow-x: hidden;
                     display: flex;
                     flex-direction: column;
                     background:
                         radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 255, 173, 0.08), transparent 65%),
                         #152242;
                 }
+                .download-page,
+                .download-page :global(*) {
+                    box-sizing: border-box;
+                }
                 .top-lighthouse {
                     background: #26314a;
                     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                }
+                .download-header-inner {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.75rem;
+                    padding: 0.5rem 1rem;
+                    width: 100%;
+                }
+                @media (min-width: 768px) {
+                    .download-header-inner {
+                        padding: 0.5rem 3rem;
+                    }
+                }
+                .download-logo-link {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-shrink: 0;
+                }
+                .menu-main {
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
+                    min-width: 0;
                 }
                 .download-main {
                     flex: 1;

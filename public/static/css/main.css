@@ -2740,6 +2740,15 @@ input, select, textarea {
 		position: relative;
 	}
 
+	.post img {
+		max-width: 100%;
+		height: auto;
+	}
+
+	.post iframe {
+		max-width: 100%;
+	}
+
 		.post > header {
 			display: -moz-flex;
 			display: -webkit-flex;

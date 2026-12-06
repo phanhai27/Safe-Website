@@ -11,6 +11,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
     const [currentYear, setCurrentYear] = React.useState(buildYear || 2026);
 
     React.useEffect(() => {
+        document.body.classList.remove('single', 'is-preload');
         setCurrentYear(new Date().getFullYear());
         reCaptchaScript();
 
@@ -92,10 +93,10 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
     }
     
     return (
-      <div>
+      <div className="home-page">
         <Head>
             <meta charSet="UTF-8" />
-            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+            <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
             <title>{homeData.title}</title>
 
             <meta name="description" content={homeData.meta.description} />
@@ -127,13 +128,15 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
 
     <div className="top-lighthouse">
     <header className="px-3 px-md-5 py-2">
-        <div className="row align-items-center justify-content-between mx-0">
-            <div className="col-auto logo-img d-flex align-items-center pl-0">
+        <div className="home-header-inner">
+            <div className="logo-img">
                 <SiteLogo href={"/" + language + "/"} />
             </div>
-            <div className="col-auto text-right menu-main pr-0">
+            <div className="auth-actions">
                 <a href={externalUrls.SignUp + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">{homeData.header.button2}</a>
-                <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item">{homeData.header.button1}</a>
+                <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item signIn">{homeData.header.button1}</a>
+            </div>
+            <div className="header-lang">
                 <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
             </div>
         </div>
@@ -151,48 +154,90 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         </div>
     </div>
     <style jsx>{`
+    .home-page {
+        width: 100%;
+        overflow-x: hidden;
+    }
     #banner {        
         background: url('/static/img/banner-bk.jpg');
     }
     .top-lighthouse {
         background: #26314a
     }
-    @media screen and (max-width: 992px) {
-        .menu-main {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap
+    .home-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+    .logo-img {
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+        order: 1;
+    }
+    .auth-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        order: 2;
+    }
+    .header-lang {
+        display: flex;
+        align-items: center;
+        order: 3;
+    }
+    .header-lang > :global(.language-link) {
+        padding: 0;
+        border: 0;
+    }
+    @media screen and (max-width: 991.98px) and (min-width: 768px) {
+        .auth-actions :global(.atlas-cta) {
+            padding: 8px 18px !important;
+            font-size: 0.9rem;
         }
-        .language-link {
-            order: -1
+    }
+    @media screen and (max-width: 767.98px) {
+        .home-header-inner {
+            flex-wrap: wrap;
+            row-gap: 0.6rem;
         }
-        .menu-item {
-            display: block;
-            width: 100%
+        .header-lang {
+            order: 2;
         }
-        .menu-item > div {
-            justify-content: center
+        .auth-actions {
+            order: 3;
+            width: 100%;
+            justify-content: center;
+            gap: 0.75rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .signUp.menu-item {
-            width: auto;
-            margin: auto
+        .auth-actions :global(.menu-item) {
+            flex: 1 1 0;
+            max-width: 165px;
+            margin: 0 !important;
+            padding: 9px 14px !important;
+            text-align: center;
         }
-
-
-	}
+        .auth-actions :global(.signIn) {
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+    }
     `}</style>
 
     <div className="container my-5 py-2">
         <h2 className="text-center font-weight-bold my-5">{homeData.topic.head}</h2>
         <div className="row">
-            <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center">
+            <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
                 <div className="about-img">
                     <img src="/static/img/smart-protect-1.png" alt="Anti-spam" className="mx-auto"/>
                 </div>
                 <h4>{homeData.topic.part1}</h4>
                 <p>{homeData.topic.message1}</p>
             </div>
-            <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center">
+            <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
                 <div className="about-img">
                     <img src="/static/img/smart-protect-2.png" alt="Phishing Detect" className="mx-auto"/>
                 </div>

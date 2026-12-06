@@ -1,5 +1,6 @@
 import '../i18n/init';
 import i18next from 'i18next';
+import Head from 'next/head';
 import { useEffect } from 'react';
 import TagManager from 'react-gtm-module';
 
@@ -8,7 +9,14 @@ function App ({ Component, pageProps }) {
 	useEffect(() => {
 		TagManager.initialize({ gtmId: "GTM-W4FP622" })
 	  }, []);
-	return <Component {...pageProps} />;
+	return (
+		<>
+			<Head>
+				<meta key="viewport" name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+			</Head>
+			<Component {...pageProps} />
+		</>
+	);
 };
 
 export default App;
