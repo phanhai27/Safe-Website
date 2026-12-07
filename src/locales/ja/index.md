@@ -1,8 +1,8 @@
 ---
-title: SafeWeb - インターネットへの安全なアクセス - コンピューター上で集中する
+title: SafeWeb — 安全なインターネットとPC集中モード
 meta:
-    description: SafeWebは、コンピューターとインターネット上に安全な環境を作成して、勉強や仕事に集中するのに役立ちます。
-    image: /static/img/safeweb-app-tracking.jpg
+    description: スマホからクラウドでフォーカスモードをオン。危険なWebサイトやゲーム・SNSアプリをブロックし、勉強や仕事に集中できる安全なPC環境を作ります。
+    image: /static/img/og-safeweb-home.png
 header:
     part1: インターネットへの安全なアクセス
     part2: コンピューター上で集中する

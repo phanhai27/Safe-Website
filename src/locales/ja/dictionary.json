@@ -1,8 +1,8 @@
 {
-    "title": "SafeWeb - Safe Internet - Focus on the computer",
+    "title": "SafeWeb — 安全なインターネットとPC集中モード",
     "meta":{
-        "description": "SafeWeb helps you create a safe environment on computers and the internet to focus on studying or working.",
-        "image": "/static/img/safeweb-app-tracking.jpg"        
+        "description": "スマホからクラウドでフォーカスモードをオン。危険なWebサイトやゲーム・SNSアプリをブロックし、勉強や仕事に集中できる安全なPC環境を作ります。",
+        "image": "/static/img/og-safeweb-home.png"
     },
     "header": {
         "part1": "Safe Internet",

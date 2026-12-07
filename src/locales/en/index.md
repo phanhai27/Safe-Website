@@ -1,8 +1,8 @@
 ---
-title: SafeWeb - Safe Internet - Focus on the computer
+title: SafeWeb — Safe Internet & Focus Mode for Families
 meta:
-    description: SafeWeb helps you create a safe environment on computers and the internet to focus on studying or working.
-    image: /static/img/safeweb-app-tracking.jpg
+    description: Protect your kids online and stay focused on PC. Block harmful websites, games, and distracting apps from your phone in real time with SafeWeb.
+    image: /static/img/og-safeweb-home.png
 header:
     part1: Safe Internet
     part2: Focus on the computer

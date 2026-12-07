@@ -1,8 +1,8 @@
 ---
-title: SafeWeb - An toàn khi vào Internet - Tập trung khi trên máy vi tính
+title: SafeWeb — Internet An Toàn & Tập Trung Trên Máy Tính
 meta:
-    description: SafeWeb giúp bạn kiểm soát môi trường máy vi tính và Internet, tạo không gian an toàn để làm việc hoặc học tập.
-    image: /static/img/safeweb-app-tracking.jpg
+    description: Bảo vệ trẻ em trên Internet và tạo môi trường tập trung học tập, làm việc trên máy tính. Chặn web độc hại, game và app gây xao nhãng từ xa bằng điện thoại.
+    image: /static/img/og-safeweb-home.png
 header:
     part1: An toàn khi vào Internet
     part2: Tập trung khi trên máy vi tính

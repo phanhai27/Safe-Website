@@ -1,8 +1,8 @@
 ---
-title: SafeWeb - 安全上网 - 专注于计算机
+title: SafeWeb — 安全上网与电脑专注模式
 meta:
-    description: SafeWeb 帮助您在计算机和互联网上创建一个安全的环境，以专注于学习或工作。
-    image: /static/img/safeweb-app-tracking.jpg
+    description: 用手机云端一键开启专注模式，屏蔽危险网站、游戏与社交应用，为孩子学习和高效办公打造安全专注的电脑与网络环境。
+    image: /static/img/og-safeweb-home.png
 header:
     part1: 安全进入互联网
     part2: 专注力于电脑

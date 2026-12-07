@@ -47,6 +47,13 @@ const CONTACT_MESSAGES = {
     },
 };
 
+const OG_LOCALES = {
+    en: "en_US",
+    vi: "vi_VN",
+    zh: "zh_CN",
+    ja: "ja_JP",
+};
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function IndexPage({ language, homeData, externalUrls, buildYear }) {
@@ -177,6 +184,10 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         height: "350px",
     }
     
+    const pageUrl = ENV.BASE_URL + "/" + language + "/";
+    const ogImageUrl = ENV.BASE_URL + homeData.meta.image;
+    const ogLocale = OG_LOCALES[language] || "en_US";
+
     return (
       <div className="home-page">
         <Head>
@@ -185,22 +196,31 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             <title>{homeData.title}</title>
 
             <meta name="description" content={homeData.meta.description} />
+            <link rel="canonical" href={pageUrl} />
     
             <meta itemProp="name" content={homeData.title}/>
             <meta itemProp="description" content={homeData.meta.description}/>
-            <meta itemProp="image" content={ENV.BASE_URL + homeData.meta.image}/>
+            <meta itemProp="image" content={ogImageUrl}/>
 
             <meta property="og:type" content="website"/>
-            <meta property="og:url" content={ENV.BASE_URL + "/" + language + "/"}/>
+            <meta property="og:site_name" content="SafeWeb"/>
+            <meta property="og:locale" content={ogLocale}/>
+            <meta property="og:url" content={pageUrl}/>
             <meta property="og:title" content={homeData.title}/>
             <meta property="og:description" content={homeData.meta.description}/>
-            <meta property="og:image" content={ENV.BASE_URL + homeData.meta.image}/>
+            <meta property="og:image" content={ogImageUrl}/>
+            <meta property="og:image:secure_url" content={ogImageUrl}/>
+            <meta property="og:image:type" content="image/png"/>
+            <meta property="og:image:width" content="1200"/>
+            <meta property="og:image:height" content="630"/>
+            <meta property="og:image:alt" content={homeData.title}/>
 
-            <meta property="twitter:card" content="summary_large_image"/>
-            <meta property="twitter:url" content={ENV.BASE_URL + "/" + language + "/"}/>
-            <meta property="twitter:title" content={homeData.title}/>
-            <meta property="twitter:description" content={homeData.meta.description}/>
-            <meta property="twitter:image" content={ENV.BASE_URL + homeData.meta.image}/>
+            <meta name="twitter:card" content="summary_large_image"/>
+            <meta name="twitter:url" content={pageUrl}/>
+            <meta name="twitter:title" content={homeData.title}/>
+            <meta name="twitter:description" content={homeData.meta.description}/>
+            <meta name="twitter:image" content={ogImageUrl}/>
+            <meta name="twitter:image:alt" content={homeData.title}/>
             
             <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/png"/>
             <link rel="stylesheet" href="/static/css/custom.css"/>
