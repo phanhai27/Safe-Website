@@ -174,16 +174,6 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         };
     }, [])
 
-    const stylingImg1 = {
-        width: "250px",
-        height: "250px",
-    }
-
-    const stylingImg2 = {
-        width: "250px",
-        height: "350px",
-    }
-    
     const pageUrl = ENV.BASE_URL + "/" + language + "/";
     const ogImageUrl = ENV.BASE_URL + homeData.meta.image;
     const ogLocale = OG_LOCALES[language] || "en_US";
@@ -192,7 +182,6 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
       <div className="home-page">
         <Head>
             <meta charSet="UTF-8" />
-            <meta key="viewport" name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
             <title>{homeData.title}</title>
 
             <meta name="description" content={homeData.meta.description} />
@@ -225,10 +214,8 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/png"/>
             <link rel="stylesheet" href="/static/css/custom.css"/>
             <link rel="stylesheet" href="/static/css/bootstrap.min.css"/>
-            {/* <link rel="stylesheet" href="/static/font-awesome-4.7.0/css/font-awesome.min.css"/> */}
             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
             <link rel="stylesheet" href="/static/css/aos.css"></link>
-            <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         </Head>
 
     <div className="top-lighthouse">
@@ -243,7 +230,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             </div>
             <div className="header-lang">
                 <ThemeToggle lang={language} />
-                <div className="btn font-weight-bold language-link menu-item"><LanguageMenu/></div>
+                <div className="language-link"><LanguageMenu/></div>
             </div>
         </div>
     </header>
