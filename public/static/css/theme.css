@@ -590,6 +590,8 @@ html button.sw-theme-toggle:active {
 }
 
 html button.sw-lang-trigger {
+	-webkit-appearance: none;
+	appearance: none;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -650,6 +652,7 @@ html button.sw-lang-trigger.is-open .sw-lang-trigger__chevron {
 	right: 0;
 	z-index: 10050;
 	min-width: 156px;
+	max-width: calc(100vw - 24px);
 	padding: 6px;
 	border-radius: 14px;
 	background: #ffffff;

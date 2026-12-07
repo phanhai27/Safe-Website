@@ -36,10 +36,10 @@ const LanguageMenu = ({ slug }) => {
 			}
 		};
 
-		document.addEventListener('mousedown', handleClickOutside);
+		document.addEventListener('pointerdown', handleClickOutside);
 		document.addEventListener('keydown', handleKeyDown);
 		return () => {
-			document.removeEventListener('mousedown', handleClickOutside);
+			document.removeEventListener('pointerdown', handleClickOutside);
 			document.removeEventListener('keydown', handleKeyDown);
 		};
 	}, [open]);
@@ -50,7 +50,7 @@ const LanguageMenu = ({ slug }) => {
 	};
 
 	return (
-		<div className="sw-lang-menu" ref={menuRef}>
+		<div className="sw-lang-menu" ref={menuRef} data-ai="header.language-menu">
 			<button
 				type="button"
 				className={`sw-lang-trigger${open ? ' is-open' : ''}`}
