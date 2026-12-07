@@ -42,7 +42,6 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
 
                 <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/png" />
                 <link rel="stylesheet" href="/static/css/bootstrap.min.css" />
-                <link rel="stylesheet" href="/static/font-awesome-4.7.0/css/font-awesome.min.css" />
                 <link rel="stylesheet" href="/static/css/download.css" />
             </Head>
             <div className="top-lighthouse">
@@ -61,7 +60,9 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
             <main className="download-main">
                 <section className="download-card">
                     <div className="os-badge">
-                        <i className="fa fa-windows" aria-hidden="true"></i>
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3 5.5L10.5 4.4v6.9H3V5.5zm0 13L10.5 19.6v-6.9H3v5.8zm8.6-14.3L21 2.8v8.5h-9.4V4.2zm0 15.6L21 21.2v-8.5h-9.4v7.1z" />
+                        </svg>
                         <span>{downloadData.windows.supports}</span>
                     </div>
 
@@ -74,7 +75,9 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                             href={ENV.BASE_URL + "/download/SafeWeb-setup.exe"}
                             className="dl-primary-btn"
                         >
-                            <i className="fa fa-windows dl-primary-icon" aria-hidden="true"></i>
+                            <svg className="dl-primary-icon" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3 5.5L10.5 4.4v6.9H3V5.5zm0 13L10.5 19.6v-6.9H3v5.8zm8.6-14.3L21 2.8v8.5h-9.4V4.2zm0 15.6L21 21.2v-8.5h-9.4v7.1z" />
+                            </svg>
                             <span className="dl-primary-text">
                                 <span className="dl-primary-label">Download</span>
                                 <small className="dl-primary-version">{downloadData.windows.version}</small>
@@ -86,7 +89,11 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                             href={"/" + language + downloadData.instruction.url}
                             className="dl-secondary-btn"
                         >
-                            <i className="fa fa-question-circle" aria-hidden="true"></i>
+                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                                <line x1="12" y1="17" x2="12.01" y2="17" />
+                            </svg>
                             <span>{downloadData.instruction.message1}</span>
                         </a>
                     </div>
@@ -97,15 +104,22 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                         <p className="browser-label">{downloadData.browser.message1}</p>
                         <div className="browser-list">
                             <span className="browser-chip">
-                                <i className="fa fa-firefox" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10c0-1.93-.55-3.73-1.5-5.26-.25 1.1-.88 1.95-1.76 2.38.48-1.54.15-3.36-.98-4.74-.62-.76-1.44-1.32-2.34-1.64.55 1.15.64 2.45.22 3.58-.96-.93-2.35-1.41-3.83-1.22-1.88.24-3.42 1.62-3.81 3.47-.42 1.97.45 3.99 2.13 5.01 1.48.9 3.41.76 4.74-.34.34-.28.61-.63.81-1.01-.46 2.14-2.41 3.68-4.63 3.55-2.5-.15-4.47-2.22-4.47-4.72 0-2.16 1.46-3.98 3.44-4.53C8.08 4.46 9.95 3.12 12 2z" />
+                                </svg>
                                 <span>{downloadData.firefox.version}</span>
                             </span>
                             <span className="browser-chip">
-                                <i className="fa fa-edge" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M21 11.4c0-4.9-4-8.9-9-8.9-4.5 0-8.2 3.3-8.9 7.6 1.7-1.6 4.1-2.5 6.8-2.3 3.3.2 5.9 2.4 6.2 5.2H8.9c.3 2.1 2 3.7 4.4 3.7 1.7 0 3.3-.6 4.6-1.6-.9 3.7-4.1 6.4-8.1 6.4-4.7 0-8.5-3.8-8.5-8.5C1.3 7.3 5.8 2.5 11.9 2.5c5.4 0 9.8 4.1 9.8 9.2 0 .9-.2 1.8-.5 2.6-.1-.9-.2-1.9-.2-2.9z" />
+                                </svg>
                                 <span>{downloadData.edge.version}</span>
                             </span>
                             <span className="browser-chip">
-                                <i className="fa fa-chrome" aria-hidden="true"></i>
+                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path d="M12 2a10 10 0 0 0-8.66 5l4.33 7.5A5.5 5.5 0 0 1 12 6.5h9.54A10 10 0 0 0 12 2zm9.82 6.5H15.2a5.5 5.5 0 0 1 1.56 6.25L12.43 22A10 10 0 0 0 21.82 8.5zM8.3 15.8L4 8.35A10 10 0 0 0 10.67 21.9l3.33-5.77A5.5 5.5 0 0 1 8.3 15.8z" />
+                                </svg>
                                 <span>{downloadData.chrome.version}</span>
                             </span>
                             <span className="browser-chip">
@@ -288,7 +302,7 @@ function DownloadPage({ language, downloadData, htmlMeta }) {
                     color: var(--sw-text-heading, #ffffff);
                     text-decoration: none;
                 }
-                .dl-secondary-btn i {
+                .dl-secondary-btn svg {
                     font-size: 1.15rem;
                     color: var(--sw-download-secondary-icon, #00ffad);
                 }

@@ -39,8 +39,6 @@
 	--sw-navy-hover: #121a2e;
 
 	/* Home Sections */
-	--sw-feature-first-bg: linear-gradient(168deg, #ffffff 55%, #00ffad 0);
-	--sw-feature-last-bg: #00ffad;
 	--sw-feature-begin-bg: #f8fafc;
 	--sw-feature-mid-bg: #f1faf6;
 	--sw-feature-heading: #0f172a;
@@ -112,8 +110,6 @@
 	--sw-navy-hover: #29406e;
 
 	/* Home Sections (Glare-free dark with #00FFAD accent) */
-	--sw-feature-first-bg: linear-gradient(168deg, #0f172a 55%, #13223d 100%);
-	--sw-feature-last-bg: #13203b;
 	--sw-feature-begin-bg: #0f172a;
 	--sw-feature-mid-bg: #0b1220;
 	--sw-feature-heading: #f8fafc;
@@ -175,8 +171,6 @@
 		--sw-accent-ink: #0f172a;
 		--sw-navy: #1e3054;
 		--sw-navy-hover: #29406e;
-		--sw-feature-first-bg: linear-gradient(168deg, #0f172a 55%, #13223d 100%);
-		--sw-feature-last-bg: #13203b;
 		--sw-feature-begin-bg: #0f172a;
 		--sw-feature-mid-bg: #0b1220;
 		--sw-feature-heading: #f8fafc;
