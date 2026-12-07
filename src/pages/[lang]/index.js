@@ -596,8 +596,8 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         top: 0;
         z-index: 100;
         background: var(--sw-header-bg, #26314a);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        transform: translateZ(0);
+        backface-visibility: hidden;
     }
     .home-header-inner {
         display: flex;
