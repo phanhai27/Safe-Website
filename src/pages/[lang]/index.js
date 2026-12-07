@@ -422,10 +422,10 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     	<div className="row">
 	                        <div className="form-group col-md-6">
 	                            <label htmlFor="name">{homeData.submit.name}</label>
-	                            <input type="name" className="form-control" id="name" />
+	                            <input type="text" className="form-control" id="name" />
 	                        </div>
 	                        <div className="form-group col-md-6">
-	                            <label htmlFor="Email">{homeData.submit.email}</label>
+	                            <label htmlFor="email">{homeData.submit.email}</label>
 	                            <input type="email" className="form-control" id="email" />
 	                        </div>
 	                    </div>
@@ -440,8 +440,41 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         </div>
     </div>
     <style jsx>{`
-    #contact {        
-        background: url('/static/img/contact-bk.jpg');
+    #contact {
+        position: relative;
+        overflow: hidden;
+        background-color: #131d33;
+        background-image:
+            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.12), transparent 68%),
+            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.12), transparent 70%),
+            linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+            linear-gradient(145deg, #1b2844 0%, #131d33 55%, #0e1628 100%);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+        background-position: center;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    :global(html[data-theme="dark"]) #contact {
+        background-color: #0b1220;
+        background-image:
+            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.1), transparent 68%),
+            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.1), transparent 70%),
+            linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+            linear-gradient(145deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
+    }
+    #contact :global(.form-control) {
+        background: rgba(15, 23, 42, 0.45);
+        border: 1px solid rgba(0, 255, 173, 0.45);
+        border-radius: 8px;
+        color: #f8fafc;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    #contact :global(.form-control:focus) {
+        background: rgba(15, 23, 42, 0.72);
+        border-color: #00ffad;
+        box-shadow: 0 0 0 3px rgba(0, 255, 173, 0.18);
+        color: #ffffff;
     }
     `}</style>
 
