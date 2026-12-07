@@ -6,6 +6,7 @@ import SiteLogo from '../../components/SiteLogo';
 import ThemeToggle from '../../components/ThemeToggle';
 import HeroIllustration from '../../components/HeroIllustration';
 import { FocusEnvironmentIcon, WastedTimeIcon, RealtimeReportIcon } from '../../components/FeatureIcons';
+import { BlockHarmfulIllustration, CleanStudyIllustration } from '../../components/FeatureIllustrations';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
 
@@ -320,8 +321,8 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <p className="my-4">{homeData.feature.part1.message}<br/>{homeData.feature.part1.detail}</p>
                     <a href={"/" + language + "/" + homeData.feature.part1.url} className="btn my-4 font-weight-bold atlas-cta cta-blue">{homeData.feature.part1.button}</a>
                 </div>
-                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center">
-                    <img src="/static/img/safe-kid.jpg" alt="Take a look inside" className="mx-auto d-block" />
+                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center mt-4 mt-md-0">
+                    <BlockHarmfulIllustration />
                 </div>
             </div>
         </div>
@@ -335,8 +336,8 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <p className="my-4">{homeData.feature.part2.message}<br/>{homeData.feature.part2.detail}</p>
                     <a href={"/" + language + "/" + homeData.feature.part2.url} className="btn my-4 font-weight-bold atlas-cta cta-blue">{homeData.feature.part2.button}</a>
                 </div>
-                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center flex-md-first">
-                    <img src="/static/img/kid-focus.jpg" alt="Safe and reliable" className="mx-auto d-block"/>
+                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center flex-md-first mt-4 mt-md-0">
+                    <CleanStudyIllustration />
                 </div>
             </div>
         </div>
