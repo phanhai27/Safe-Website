@@ -4,6 +4,8 @@ import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
 import SiteLogo from '../../components/SiteLogo';
 import ThemeToggle from '../../components/ThemeToggle';
+import HeroIllustration from '../../components/HeroIllustration';
+import { FocusEnvironmentIcon, WastedTimeIcon, RealtimeReportIcon } from '../../components/FeatureIcons';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
 
@@ -145,14 +147,21 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
     </header>
     </div>
     <div className="jumbotron jumbotron-fluid" id="banner">
-        <div className="container text-center text-md-left">
-            <h1 data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="display-3 text-white font-weight-bold my-5">
-            	{homeData.header.part1}<br/>{homeData.header.part2}
-            </h1>
-            <p data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="lead text-white my-4">
-                {homeData.header.part3}<br/> {homeData.header.part4}
-            </p>
-            <a href={"/" + language + "/download"} target="_blank" data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.header.button3}</a>
+        <div className="container">
+            <div className="row align-items-center">
+                <div className="col-lg-7 text-center text-lg-left">
+                    <h1 data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="display-3 text-white font-weight-bold my-4">
+                        {homeData.header.part1}<br/>{homeData.header.part2}
+                    </h1>
+                    <p data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="lead text-white my-4 hero-lead">
+                        {homeData.header.part3}<br/> {homeData.header.part4}
+                    </p>
+                    <a href={"/" + language + "/download"} target="_blank" data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.header.button3}</a>
+                </div>
+                <div className="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left" data-aos-duration="1000" data-aos-once="true">
+                    <HeroIllustration />
+                </div>
+            </div>
         </div>
     </div>
     <style jsx>{`
@@ -161,7 +170,40 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         overflow-x: hidden;
     }
     #banner {
-        background: url('/static/img/banner-bk.jpg') center center / cover no-repeat;
+        position: relative;
+        overflow: hidden;
+        background-color: #131d33;
+        background-image:
+            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.14), transparent 70%),
+            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.12), transparent 68%),
+            radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(135deg, #1b2844 0%, #131d33 55%, #0d1526 100%);
+        background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+        background-position: center, center, 0 0, center;
+    }
+    :global(html[data-theme="dark"]) #banner {
+        background-color: #0b1220;
+        background-image:
+            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.12), transparent 70%),
+            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.1), transparent 68%),
+            radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+            linear-gradient(135deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
+    }
+    #banner h1 {
+        font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+        line-height: 1.22;
+        letter-spacing: -0.015em;
+    }
+    #banner .hero-lead {
+        color: rgba(226, 232, 240, 0.9) !important;
+        line-height: 1.65;
+        max-width: 560px;
+    }
+    @media (max-width: 991.98px) {
+        #banner .hero-lead {
+            margin-left: auto;
+            margin-right: auto;
+        }
     }
     @media (min-width: 768px) {
         #banner {
@@ -170,7 +212,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             min-height: calc(100vh - 76px);
             min-height: calc(100dvh - 76px);
             padding-top: 3rem;
-            padding-bottom: 4.5rem;
+            padding-bottom: 4rem;
         }
         #banner h1 {
             margin-top: 0 !important;
@@ -248,21 +290,21 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         <div className="row">
             <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
                 <div className="about-img">
-                    <img src="/static/img/smart-protect-1.png" alt="Anti-spam" className="mx-auto"/>
+                    <FocusEnvironmentIcon />
                 </div>
                 <h4>{homeData.topic.part1}</h4>
                 <p>{homeData.topic.message1}</p>
             </div>
             <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
                 <div className="about-img">
-                    <img src="/static/img/smart-protect-2.png" alt="Phishing Detect" className="mx-auto"/>
+                    <WastedTimeIcon />
                 </div>
                 <h4>{homeData.topic.part2}</h4>
                 <p>{homeData.topic.message2}</p>
             </div>
             <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center">
                 <div className="about-img">
-                    <img src="/static/img/smart-protect-6.png" alt="Smart Scan" className="mx-auto"/>
+                    <RealtimeReportIcon />
                 </div>
                 <h4>{homeData.topic.part3}</h4>
                 <p>{homeData.topic.message3}</p>
