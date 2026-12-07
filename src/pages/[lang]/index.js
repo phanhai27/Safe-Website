@@ -160,8 +160,21 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         width: 100%;
         overflow-x: hidden;
     }
-    #banner {        
-        background: url('/static/img/banner-bk.jpg');
+    #banner {
+        background: url('/static/img/banner-bk.jpg') center center / cover no-repeat;
+    }
+    @media (min-width: 768px) {
+        #banner {
+            display: flex;
+            align-items: center;
+            min-height: calc(100vh - 76px);
+            min-height: calc(100dvh - 76px);
+            padding-top: 3rem;
+            padding-bottom: 4.5rem;
+        }
+        #banner h1 {
+            margin-top: 0 !important;
+        }
     }
     .top-lighthouse {
         background: var(--sw-header-bg, #26314a);
