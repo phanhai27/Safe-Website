@@ -330,7 +330,8 @@ html[data-theme="dark"] #copyright #social-media a {
 	background: rgba(255, 255, 255, 0.12);
 }
 
-html[data-theme="dark"] #copyright #social-media a i {
+html[data-theme="dark"] #copyright #social-media a i,
+html[data-theme="dark"] #copyright #social-media a svg {
 	color: #f8fafc;
 }
 
@@ -338,7 +339,8 @@ html[data-theme="dark"] #copyright #social-media a:hover {
 	background: var(--sw-accent);
 }
 
-html[data-theme="dark"] #copyright #social-media a:hover i {
+html[data-theme="dark"] #copyright #social-media a:hover i,
+html[data-theme="dark"] #copyright #social-media a:hover svg {
 	color: var(--sw-accent-ink);
 }
 

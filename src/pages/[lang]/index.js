@@ -97,7 +97,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         setContactErrors((prev) => ({ ...prev, [field]: error }));
     };
 
-    const handleContactSubmit = (e) => {
+    const handleContactSubmit = async (e) => {
         e.preventDefault();
         if (isSubmitting) return;
 
@@ -115,52 +115,58 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             return;
         }
 
-        if (!window.grecaptcha) {
-            setContactStatus({ type: "error", message: validationMsg.recaptchaError });
-            return;
-        }
-
         setIsSubmitting(true);
         setContactStatus({ type: null, message: "" });
 
-        window.grecaptcha.ready(() => {
-            window.grecaptcha.execute(ENV.RECAPTCHA_KEY, { action: "contact" }).then((token) => {
-                const formData = {
-                    fullname: contactForm.name.trim(),
-                    email: contactForm.email.trim(),
-                    message: contactForm.message.trim(),
-                    token: token,
-                };
-                return fetch("/api/v1/website/contact/submit", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json; charset=utf-8" },
-                    body: JSON.stringify(formData),
-                })
-                .then((res) => {
-                    if (!res.ok) throw new Error("Request failed");
-                    return res.json();
-                })
-                .then((data) => {
-                    if (data.error == 0) {
-                        setContactStatus({ type: "success", message: data.message || "Success" });
-                        setContactForm({ name: "", email: "", message: "" });
-                        setContactErrors({ name: "", email: "", message: "" });
-                    } else {
-                        setContactStatus({ type: "error", message: data.message || validationMsg.networkError });
-                    }
-                });
-            }).catch(() => {
-                setContactStatus({ type: "error", message: validationMsg.networkError });
-            }).finally(() => {
+        try {
+            const grecaptcha = window.grecaptcha || (await reCaptchaScript());
+            if (!grecaptcha) {
+                setContactStatus({ type: "error", message: validationMsg.recaptchaError });
                 setIsSubmitting(false);
+                return;
+            }
+
+            grecaptcha.ready(() => {
+                grecaptcha.execute(ENV.RECAPTCHA_KEY, { action: "contact" }).then((token) => {
+                    const formData = {
+                        fullname: contactForm.name.trim(),
+                        email: contactForm.email.trim(),
+                        message: contactForm.message.trim(),
+                        token: token,
+                    };
+                    return fetch("/api/v1/website/contact/submit", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json; charset=utf-8" },
+                        body: JSON.stringify(formData),
+                    })
+                    .then((res) => {
+                        if (!res.ok) throw new Error("Request failed");
+                        return res.json();
+                    })
+                    .then((data) => {
+                        if (data.error == 0) {
+                            setContactStatus({ type: "success", message: data.message || "Success" });
+                            setContactForm({ name: "", email: "", message: "" });
+                            setContactErrors({ name: "", email: "", message: "" });
+                        } else {
+                            setContactStatus({ type: "error", message: data.message || validationMsg.networkError });
+                        }
+                    });
+                }).catch(() => {
+                    setContactStatus({ type: "error", message: validationMsg.networkError });
+                }).finally(() => {
+                    setIsSubmitting(false);
+                });
             });
-        });
+        } catch {
+            setContactStatus({ type: "error", message: validationMsg.recaptchaError });
+            setIsSubmitting(false);
+        }
     };
 
     React.useEffect(() => {
         document.body.classList.remove('single', 'is-preload');
         setCurrentYear(new Date().getFullYear());
-        reCaptchaScript();
 
         var aoScript = document.createElement('script');
         aoScript.type = 'text/javascript';
@@ -172,6 +178,21 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 window.AOS.init({});
             }
         };
+
+        var contactEl = document.getElementById('contact');
+        if (contactEl && typeof window.IntersectionObserver === 'function') {
+            var contactObserver = new window.IntersectionObserver(
+                (entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        reCaptchaScript().catch(() => {});
+                        contactObserver.disconnect();
+                    }
+                },
+                { rootMargin: '250px 0px' }
+            );
+            contactObserver.observe(contactEl);
+            return () => contactObserver.disconnect();
+        }
     }, [])
 
     const pageUrl = ENV.BASE_URL + "/" + language + "/";
@@ -214,7 +235,6 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             <link rel="icon" href="/favicon.ico" sizes="32x32" type="image/png"/>
             <link rel="stylesheet" href="/static/css/custom.css"/>
             <link rel="stylesheet" href="/static/css/bootstrap.min.css"/>
-            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
             <link rel="stylesheet" href="/static/css/aos.css"></link>
         </Head>
 
@@ -240,15 +260,15 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         <div className="container">
             <div className="row align-items-center">
                 <div className="col-lg-7 text-center text-lg-left">
-                    <h1 data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="display-3 text-white font-weight-bold my-4">
+                    <h1 className="display-3 text-white font-weight-bold my-4">
                         {homeData.header.part1}<br/>{homeData.header.part2}
                     </h1>
-                    <p data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="lead text-white my-4 hero-lead">
+                    <p className="lead text-white my-4 hero-lead">
                         {homeData.header.part3}<br/> {homeData.header.part4}
                     </p>
-                    <a href={"/" + language + "/download"} target="_blank" data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.header.button3}</a>
+                    <a href={"/" + language + "/download"} target="_blank" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.header.button3}</a>
                 </div>
-                <div className="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left" data-aos-duration="1000" data-aos-once="true">
+                <div className="col-lg-5 mt-4 mt-lg-0">
                     <img
                         src="/static/img/hero-safe-internet.webp"
                         alt={homeData.header.part1}
@@ -442,7 +462,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 </div>
                 <div className="col-md-6">
                     <div className="sw-contact-card">
-                        <form noValidate onSubmit={handleContactSubmit}>
+                        <form noValidate onSubmit={handleContactSubmit} onFocus={() => reCaptchaScript().catch(() => {})}>
                             {contactStatus.message && (
                                 <div
                                     role="alert"
@@ -534,20 +554,30 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <a href={"/" + language + "/privacy-policy/"}>Privacy Policy</a>, <a href={"/" + language + "/eula/"}>EULA</a>
                 </div>
                 <div className="col-md-6 text-center text-md-right my-2" id="social-media">
-                    <a href="https://www.facebook.com/groups/safewebapp" className="d-inline-block text-center ml-2" aria-label="SafeWeb Community">
-                        <i className="fa-solid fa-user-group"></i>
+                    <a href="https://www.facebook.com/groups/safewebapp" className="d-inline-flex align-items-center justify-content-center ml-2" aria-label="SafeWeb Community">
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+                        </svg>
                     </a>
-                    <a href="https://www.facebook.com/safeweb.app.vn" className="d-inline-block text-center ml-2" aria-label="SafeWeb Facebook">
-                        <i className="fa-brands fa-facebook-f"></i>
+                    <a href="https://www.facebook.com/safeweb.app.vn" className="d-inline-flex align-items-center justify-content-center ml-2" aria-label="SafeWeb Facebook">
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                        </svg>
                     </a>
-                    <a href="https://x.com/SafeWeb_app" className="d-inline-block text-center ml-2" aria-label="SafeWeb X">
-                        <i className="fa-brands fa-x-twitter"></i>
+                    <a href="https://x.com/SafeWeb_app" className="d-inline-flex align-items-center justify-content-center ml-2" aria-label="SafeWeb X">
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
                     </a>
-                    <a href="https://www.youtube.com/channel/UC9t4hpAS5jSzPfD2JIIEvrw" className="d-inline-block text-center ml-2" aria-label="SafeWeb YouTube">
-                        <i className="fa-brands fa-youtube"></i>
+                    <a href="https://www.youtube.com/channel/UC9t4hpAS5jSzPfD2JIIEvrw" className="d-inline-flex align-items-center justify-content-center ml-2" aria-label="SafeWeb YouTube">
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                        </svg>
                     </a>
-                    <a href="mailto:qa@safeweb.app" className="d-inline-block text-center ml-2" aria-label="Email SafeWeb">
-                        <i className="fa-solid fa-envelope"></i>
+                    <a href="mailto:qa@safeweb.app" className="d-inline-flex align-items-center justify-content-center ml-2" aria-label="Email SafeWeb">
+                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                        </svg>
                     </a>
                 </div>
             </div>

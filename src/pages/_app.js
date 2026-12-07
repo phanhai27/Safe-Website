@@ -8,8 +8,27 @@ import { ThemeProvider } from '../components/ThemeProvider';
 function App ({ Component, pageProps }) {
 	i18next.changeLanguage(pageProps.language);
 	useEffect(() => {
-		TagManager.initialize({ gtmId: "GTM-W4FP622" })
-	  }, []);
+		let cancelled = false;
+		const initGtm = () => {
+			if (!cancelled) {
+				TagManager.initialize({ gtmId: 'GTM-W4FP622' });
+			}
+		};
+
+		if (typeof window !== 'undefined' && typeof window.requestIdleCallback === 'function') {
+			const idleId = window.requestIdleCallback(initGtm, { timeout: 2500 });
+			return () => {
+				cancelled = true;
+				window.cancelIdleCallback(idleId);
+			};
+		}
+
+		const timer = setTimeout(initGtm, 2000);
+		return () => {
+			cancelled = true;
+			clearTimeout(timer);
+		};
+	}, []);
 	return (
 		<ThemeProvider>
 			<Head>
