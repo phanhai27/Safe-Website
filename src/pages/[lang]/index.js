@@ -137,7 +137,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 <SiteLogo href={"/" + language + "/"} />
             </div>
             <div className="auth-actions">
-                <a href={externalUrls.SignUp + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-blue menu-item signUp">{homeData.header.button2}</a>
+                <a href={externalUrls.SignUp + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta header-cta-signup menu-item signUp">{homeData.header.button2}</a>
                 <a href={externalUrls.SignIn + "?lang=" + adminLang} className="btn my-2 font-weight-bold atlas-cta cta-white menu-item signIn">{homeData.header.button1}</a>
             </div>
             <div className="header-lang">
@@ -147,7 +147,8 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         </div>
     </header>
     </div>
-    <div className="jumbotron jumbotron-fluid" id="banner">
+
+    <section className="jumbotron jumbotron-fluid" id="banner">
         <div className="container">
             <div className="row align-items-center">
                 <div className="col-lg-7 text-center text-lg-left">
@@ -164,63 +165,237 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 </div>
             </div>
         </div>
-    </div>
+    </section>
+
+    <section className="sw-section sw-key-features" id="key-features">
+        <div className="container">
+            <div className="sw-section-header text-center">
+                <span className="sw-accent-bar sw-accent-bar--center" aria-hidden="true"></span>
+                <h2 className="sw-section-title font-weight-bold">{homeData.topic.head}</h2>
+            </div>
+            <div className="row">
+                <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000" data-aos-once="true" className="col-md-4 mb-4 mb-md-0 d-flex">
+                    <div className="sw-feature-card text-center">
+                        <div className="about-img">
+                            <FocusEnvironmentIcon />
+                        </div>
+                        <h4 className="sw-card-title">{homeData.topic.part1}</h4>
+                        <p className="sw-card-desc">{homeData.topic.message1}</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 mb-4 mb-md-0 d-flex">
+                    <div className="sw-feature-card text-center">
+                        <div className="about-img">
+                            <WastedTimeIcon />
+                        </div>
+                        <h4 className="sw-card-title">{homeData.topic.part2}</h4>
+                        <p className="sw-card-desc">{homeData.topic.message2}</p>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" data-aos-once="true" className="col-md-4 d-flex">
+                    <div className="sw-feature-card text-center">
+                        <div className="about-img">
+                            <RealtimeReportIcon />
+                        </div>
+                        <h4 className="sw-card-title">{homeData.topic.part3}</h4>
+                        <p className="sw-card-desc">{homeData.topic.message3}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section className="jumbotron jumbotron-fluid feature sw-section" id="feature-begin">
+        <div className="container">
+            <div className="row align-items-center justify-content-between text-center text-md-left">
+                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 pr-md-5">
+                    <span className="sw-accent-bar sw-accent-bar--responsive" aria-hidden="true"></span>
+                    <h2 className="sw-section-title font-weight-bold">{homeData.feature.part1.head}</h2>
+                    <p className="sw-feature-copy my-4">
+                        {homeData.feature.part1.message}
+                        <br/><br/>
+                        {homeData.feature.part1.detail}
+                    </p>
+                    <a href={"/" + language + "/" + homeData.feature.part1.url} className="btn mt-2 font-weight-bold atlas-cta cta-blue">{homeData.feature.part1.button}</a>
+                </div>
+                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center mt-5 mt-md-0">
+                    <BlockHarmfulIllustration />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section className="jumbotron jumbotron-fluid feature sw-section" id="feature-mid">
+        <div className="container">
+            <div className="row align-items-center justify-content-between text-center text-md-left">
+                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 flex-md-last pl-md-5">
+                    <span className="sw-accent-bar sw-accent-bar--responsive" aria-hidden="true"></span>
+                    <h2 className="sw-section-title font-weight-bold">{homeData.feature.part2.head}</h2>
+                    <p className="sw-feature-copy my-4">
+                        {homeData.feature.part2.message}
+                        <br/><br/>
+                        {homeData.feature.part2.detail}
+                    </p>
+                    <a href={"/" + language + "/" + homeData.feature.part2.url} className="btn mt-2 font-weight-bold atlas-cta cta-blue">{homeData.feature.part2.button}</a>
+                </div>
+                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center flex-md-first mt-5 mt-md-0">
+                    <CleanStudyIllustration />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section className="sw-section sw-pricing-section" id="price-table">
+        <div className="container">
+            <div className="sw-section-header text-center">
+                <span className="sw-accent-bar sw-accent-bar--center" aria-hidden="true"></span>
+                <h2 className="sw-section-title font-weight-bold d-block">
+                    <a href="#price-table">{homeData.payment.title}</a>
+                </h2>
+            </div>
+            <div className="row align-items-stretch">
+                <div data-aos="fade-right" data-aos-delay="150" data-aos-duration="1000" data-aos-once="true" className="col-md-4 mb-4 mb-md-0 d-flex">
+                    <div className="sw-price-card text-center">
+                        <h4 className="sw-price-tier">{homeData.payment.free.type}</h4>
+                        <div className="sw-price-value">
+                            <span className="sw-price-amount font-weight-bold">{homeData.payment.free.price}</span>
+                        </div>
+                        <p className="sw-price-period">(<span id="free-period">{homeData.payment.monthly}</span>)</p>
+                        <ul className="list-unstyled sw-price-list">
+                            <li>{homeData.payment.free.service1}</li>
+                            <li>{homeData.payment.free.service2}</li>
+                            <li>{homeData.payment.free.service3}</li>
+                            <li>{homeData.payment.free.service4}</li>
+                            <li>{homeData.payment.free.service5}</li>
+                            <li>{homeData.payment.free.service6}</li>
+                        </ul>
+                        <a href={externalUrls.SignUp} className="btn mt-auto font-weight-bold atlas-cta cta-ghost sw-price-cta">{homeData.payment.free.button}</a>
+                    </div>
+                </div>
+                <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true" className="col-md-4 mb-4 mb-md-0 d-flex">
+                    <div className="sw-price-card sw-price-card--featured text-center" id="price-table__premium">
+                        <h4 className="sw-price-tier">{homeData.payment.standard.type}</h4>
+                        <div className="sw-price-value">
+                            <span id="standard-price" className="sw-price-amount font-weight-bold">{homeData.payment.standard.price}</span>
+                        </div>
+                        <p className="sw-price-period">(<span id="standard-period">{homeData.payment.monthly}</span>)</p>
+                        <ul className="list-unstyled sw-price-list">
+                            <li>{homeData.payment.standard.service1}</li>
+                            <li>{homeData.payment.standard.service2}</li>
+                            <li>{homeData.payment.standard.service3}</li>
+                            <li>{homeData.payment.standard.service4}</li>
+                            <li>{homeData.payment.standard.service5}</li>
+                            <li>{homeData.payment.standard.service6}</li>
+                        </ul>
+                        <a href={externalUrls.SignUp} target="_blank" className="btn mt-auto font-weight-bold atlas-cta cta-green sw-price-cta">{homeData.payment.standard.button}</a>
+                    </div>
+                </div>
+                <div data-aos="fade-left" data-aos-delay="150" data-aos-duration="1000" data-aos-once="true" className="col-md-4 d-flex">
+                    <div className="sw-price-card text-center">
+                        <h4 className="sw-price-tier">{homeData.payment.premium.type}</h4>
+                        <div className="sw-price-value">
+                            <span id="preminum-price" className="sw-price-amount font-weight-bold">{homeData.payment.premium.price}</span>
+                        </div>
+                        <p className="sw-price-period">(<span id="preminum-period">{homeData.payment.monthly}</span>)</p>
+                        <ul className="list-unstyled sw-price-list">
+                            <li>{homeData.payment.premium.service1}</li>
+                            <li>{homeData.payment.premium.service2}</li>
+                            <li>{homeData.payment.premium.service3}</li>
+                            <li>{homeData.payment.premium.service4}</li>
+                            <li>{homeData.payment.premium.service5}</li>
+                            <li>{homeData.payment.premium.service6}</li>
+                        </ul>
+                        <a href={externalUrls.SignUp} target="_blank" className="btn mt-auto font-weight-bold atlas-cta cta-ghost sw-price-cta">{homeData.payment.premium.button}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section className="jumbotron jumbotron-fluid sw-section" id="contact">
+        <div className="container">
+            <div className="row align-items-center justify-content-between">
+                <div className="col-md-5 text-white mb-4 mb-md-0">
+                    <span className="sw-accent-bar" aria-hidden="true"></span>
+                    <h2 className="sw-section-title text-white font-weight-bold">{homeData.footer.title}</h2>
+                    <p className="sw-contact-lead my-4">
+                        {homeData.footer.part1}<br/>{homeData.footer.part2}
+                    </p>
+                    <ul className="list-unstyled sw-contact-info">
+                        <li><span className="sw-contact-label">{homeData.footer.part3}:</span> {homeData.footer.company}</li>
+                        <li><span className="sw-contact-label">{homeData.footer.part4}:</span> {homeData.footer.taxcode}</li>
+                        <li><span className="sw-contact-label">{homeData.footer.part5}:</span> {homeData.footer.address}</li>
+                        <li><span className="sw-contact-label">{homeData.footer.part6}:</span> {homeData.footer.email}</li>
+                    </ul>
+                </div>
+                <div className="col-md-6">
+                    <div className="sw-contact-card">
+                        <form>
+                            <div className="row">
+                                <div className="form-group col-md-6">
+                                    <label htmlFor="name">{homeData.submit.name}</label>
+                                    <input type="text" className="form-control" id="name" />
+                                </div>
+                                <div className="form-group col-md-6">
+                                    <label htmlFor="email">{homeData.submit.email}</label>
+                                    <input type="email" className="form-control" id="email" />
+                                </div>
+                            </div>
+                            <div className="form-group">
+                                <label htmlFor="message">{homeData.submit.message}</label>
+                                <textarea className="form-control" id="message" rows="4"></textarea>
+                            </div>
+                            <button type="submit" className="btn font-weight-bold atlas-cta atlas-cta-wide cta-green mt-2" id="gocontact">{homeData.submit.button}</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer className="jumbotron jumbotron-fluid" id="copyright">
+        <div className="container">
+            <div className="row justify-content-between align-items-center">
+                <div className="col-md-6 text-white text-center text-md-left my-2 sw-footer-meta">
+                    Copyright © 2021-{currentYear} SafeWeb.
+                    <br/>
+                    <a href={"/" + language + "/privacy-policy/"}>Privacy Policy</a>, <a href={"/" + language + "/eula/"}>EULA</a>
+                </div>
+                <div className="col-md-6 text-center text-md-right my-2" id="social-media">
+                    <a href="https://www.facebook.com/groups/safewebapp" className="d-inline-block text-center ml-2" aria-label="SafeWeb Community">
+                        <i className="fa-solid fa-user-group"></i>
+                    </a>
+                    <a href="https://www.facebook.com/safeweb.app.vn" className="d-inline-block text-center ml-2" aria-label="SafeWeb Facebook">
+                        <i className="fa-brands fa-facebook-f"></i>
+                    </a>
+                    <a href="https://x.com/SafeWeb_app" className="d-inline-block text-center ml-2" aria-label="SafeWeb X">
+                        <i className="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://www.youtube.com/channel/UC9t4hpAS5jSzPfD2JIIEvrw" className="d-inline-block text-center ml-2" aria-label="SafeWeb YouTube">
+                        <i className="fa-brands fa-youtube"></i>
+                    </a>
+                    <a href="mailto:qa@safeweb.app" className="d-inline-block text-center ml-2" aria-label="Email SafeWeb">
+                        <i className="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
     <style jsx>{`
     .home-page {
         width: 100%;
-        overflow-x: hidden;
+        overflow-x: clip;
     }
-    #banner {
-        position: relative;
-        overflow: hidden;
-        background-color: #131d33;
-        background-image:
-            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.14), transparent 70%),
-            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.12), transparent 68%),
-            radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-            linear-gradient(135deg, #1b2844 0%, #131d33 55%, #0d1526 100%);
-        background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
-        background-position: center, center, 0 0, center;
-    }
-    :global(html[data-theme="dark"]) #banner {
-        background-color: #0b1220;
-        background-image:
-            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.12), transparent 70%),
-            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.1), transparent 68%),
-            radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-            linear-gradient(135deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
-    }
-    #banner h1 {
-        font-size: clamp(2.1rem, 3.6vw, 3.4rem);
-        line-height: 1.22;
-        letter-spacing: -0.015em;
-    }
-    #banner .hero-lead {
-        color: rgba(226, 232, 240, 0.9) !important;
-        line-height: 1.65;
-        max-width: 560px;
-    }
-    @media (max-width: 991.98px) {
-        #banner .hero-lead {
-            margin-left: auto;
-            margin-right: auto;
-        }
-    }
-    @media (min-width: 768px) {
-        #banner {
-            display: flex;
-            align-items: center;
-            min-height: calc(100vh - 76px);
-            min-height: calc(100dvh - 76px);
-            padding-top: 3rem;
-            padding-bottom: 4rem;
-        }
-        #banner h1 {
-            margin-top: 0 !important;
-        }
-    }
+
+    /* ===== Sticky Header ===== */
     .top-lighthouse {
+        position: sticky;
+        top: 0;
+        z-index: 100;
         background: var(--sw-header-bg, #26314a);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
     }
     .home-header-inner {
         display: flex;
@@ -241,6 +416,16 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         gap: 0.5rem;
         order: 2;
     }
+    .auth-actions :global(.header-cta-signup) {
+        background: rgba(0, 255, 173, 0.14);
+        border: 1px solid rgba(0, 255, 173, 0.48);
+        color: #00ffad;
+    }
+    .auth-actions :global(.header-cta-signup:hover) {
+        background: #00ffad;
+        border-color: #00ffad;
+        color: #0f172a;
+    }
     .header-lang {
         display: flex;
         align-items: center;
@@ -251,6 +436,286 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         padding: 0;
         border: 0;
     }
+
+    /* ===== Unified Section Rhythm ===== */
+    .sw-section {
+        padding: 5.5rem 0;
+    }
+    .sw-section-header {
+        margin-bottom: 3.25rem;
+    }
+    .sw-accent-bar {
+        display: inline-block;
+        width: 44px;
+        height: 4px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #00d992 0%, #38bdf8 100%);
+        margin-bottom: 1rem;
+    }
+    .sw-accent-bar--center {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    :global(html[data-theme="dark"]) .sw-accent-bar {
+        background: linear-gradient(90deg, #00ffad 0%, #38bdf8 100%);
+    }
+    .home-page :global(h2.sw-section-title) {
+        font-size: clamp(1.75rem, 3vw, 2.45rem) !important;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+        margin: 0;
+        color: var(--sw-text-heading, #0f172a);
+    }
+    .home-page :global(h2.sw-section-title a) {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* ===== Hero Banner ===== */
+    #banner {
+        position: relative;
+        overflow: hidden;
+        background-color: #131d33;
+        background-image:
+            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.14), transparent 70%),
+            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.12), transparent 68%),
+            radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+            linear-gradient(135deg, #1b2844 0%, #131d33 55%, #0d1526 100%);
+        background-size: 100% 100%, 100% 100%, 28px 28px, 100% 100%;
+        background-position: center, center, 0 0, center;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    :global(html[data-theme="dark"]) #banner {
+        background-color: #0b1220;
+        background-image:
+            radial-gradient(ellipse 60% 55% at 82% 45%, rgba(0, 255, 173, 0.12), transparent 70%),
+            radial-gradient(ellipse 50% 50% at 15% 80%, rgba(56, 189, 248, 0.1), transparent 68%),
+            radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+            linear-gradient(135deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
+    }
+    #banner h1 {
+        font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+        line-height: 1.22;
+        letter-spacing: -0.015em;
+    }
+    #banner .hero-lead {
+        color: rgba(226, 232, 240, 0.9) !important;
+        line-height: 1.68;
+        max-width: 560px;
+    }
+
+    /* ===== Key Features Cards ===== */
+    .sw-key-features {
+        background: var(--sw-bg-page, #ffffff);
+    }
+    .sw-feature-card {
+        width: 100%;
+        height: 100%;
+        padding: 2.25rem 1.75rem;
+        border-radius: 20px;
+        background: var(--sw-bg-surface, #ffffff);
+        border: 1px solid var(--sw-border, #e2e8f0);
+        box-shadow: var(--sw-card-shadow, 0 12px 32px rgba(15, 23, 42, 0.06));
+        transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sw-feature-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 200, 138, 0.45);
+    }
+    .sw-card-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 0.75rem;
+        color: var(--sw-text-heading, #0f172a);
+    }
+    .sw-card-desc {
+        font-size: 0.97rem;
+        line-height: 1.65;
+        color: var(--sw-text-secondary, #475569);
+        margin-bottom: 0;
+    }
+
+    /* ===== Feature Showcases ===== */
+    .sw-feature-copy {
+        font-size: 1.03rem;
+        line-height: 1.75;
+        color: var(--sw-feature-text, #475569);
+    }
+
+    /* ===== Pricing Cards ===== */
+    .sw-pricing-section {
+        background: var(--sw-bg-page, #ffffff);
+        padding: 5.5rem 0 !important;
+    }
+    :global(html[data-theme="dark"]) .sw-pricing-section {
+        background: #0f172a;
+    }
+    .sw-price-card {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 2.25rem 1.75rem;
+        border-radius: 22px;
+        background: var(--sw-bg-surface, #ffffff);
+        border: 1px solid var(--sw-border, #e2e8f0);
+        box-shadow: var(--sw-card-shadow, 0 12px 32px rgba(15, 23, 42, 0.06));
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .sw-price-card:hover {
+        transform: translateY(-4px);
+    }
+    .sw-price-card--featured {
+        position: relative;
+        box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(0, 255, 173, 0.35);
+    }
+    :global(html[data-theme="dark"]) .sw-price-card--featured {
+        box-shadow: 0 24px 54px rgba(2, 6, 23, 0.65), 0 0 28px rgba(0, 255, 173, 0.12);
+    }
+    .sw-price-tier {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-bottom: 1.1rem;
+        color: var(--sw-text-heading, #0f172a);
+    }
+    .sw-price-value {
+        margin-bottom: 0.25rem;
+    }
+    .sw-price-amount {
+        font-size: clamp(2rem, 3.2vw, 2.75rem);
+        line-height: 1.15;
+        color: var(--sw-text-heading, #0f172a);
+    }
+    .sw-price-card--featured .sw-price-amount {
+        color: #00ffad;
+    }
+    .sw-price-period {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--sw-text-muted, #64748b);
+        margin-bottom: 1.5rem;
+    }
+    .sw-price-card--featured .sw-price-period {
+        color: rgba(226, 232, 240, 0.8);
+    }
+    .sw-price-list {
+        text-align: left;
+        margin: 0 auto 1.75rem;
+        width: 100%;
+        max-width: 260px;
+        border-top: 1px solid var(--sw-border, #e2e8f0);
+        padding-top: 1.25rem;
+    }
+    .sw-price-card--featured .sw-price-list {
+        border-top-color: rgba(148, 163, 184, 0.22);
+    }
+    .sw-price-list li {
+        padding: 0.42rem 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+    .sw-price-cta {
+        width: 100%;
+        max-width: 220px;
+        align-self: center;
+    }
+
+    /* ===== Contact Us ===== */
+    #contact {
+        position: relative;
+        overflow: hidden;
+        background-color: #131d33;
+        background-image:
+            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.12), transparent 68%),
+            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.12), transparent 70%),
+            linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+            linear-gradient(145deg, #1b2844 0%, #131d33 55%, #0e1628 100%);
+        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+        background-position: center;
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    :global(html[data-theme="dark"]) #contact {
+        background-color: #0b1220;
+        background-image:
+            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.1), transparent 68%),
+            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.1), transparent 70%),
+            linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+            linear-gradient(145deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
+    }
+    .sw-contact-lead {
+        color: rgba(226, 232, 240, 0.88) !important;
+        line-height: 1.7;
+    }
+    .sw-contact-info li {
+        padding: 0.35rem 0;
+        color: rgba(226, 232, 240, 0.92);
+        font-size: 0.97rem;
+    }
+    .sw-contact-label {
+        color: #00ffad;
+        font-weight: 600;
+    }
+    .sw-contact-card {
+        background: rgba(15, 23, 42, 0.56);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 20px 44px rgba(2, 6, 23, 0.35);
+    }
+    #contact :global(.form-control) {
+        background: rgba(15, 23, 42, 0.55);
+        border: 1px solid rgba(0, 255, 173, 0.4);
+        border-radius: 10px;
+        color: #f8fafc;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    #contact :global(.form-control:focus) {
+        background: rgba(15, 23, 42, 0.8);
+        border-color: #00ffad;
+        box-shadow: 0 0 0 3px rgba(0, 255, 173, 0.18);
+        color: #ffffff;
+    }
+
+    /* ===== Footer ===== */
+    .sw-footer-meta {
+        font-size: 0.94rem;
+        line-height: 1.65;
+    }
+    .sw-footer-meta a {
+        color: #00ffad;
+    }
+
+    /* ===== Responsive ===== */
+    @media (min-width: 768px) {
+        #banner {
+            display: flex;
+            align-items: center;
+            min-height: calc(100vh - 74px);
+            min-height: calc(100dvh - 74px);
+            padding-top: 3rem;
+            padding-bottom: 4rem;
+        }
+        #banner h1 {
+            margin-top: 0 !important;
+        }
+        .sw-price-card--featured {
+            transform: translateY(-6px);
+        }
+        .sw-price-card--featured:hover {
+            transform: translateY(-10px);
+        }
+    }
+    @media (max-width: 991.98px) {
+        #banner .hero-lead {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
     @media screen and (max-width: 991.98px) and (min-width: 768px) {
         .auth-actions :global(.atlas-cta) {
             padding: 8px 18px !important;
@@ -258,6 +723,21 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         }
     }
     @media screen and (max-width: 767.98px) {
+        .sw-section,
+        .sw-pricing-section {
+            padding: 3.5rem 0 !important;
+        }
+        .sw-section-header {
+            margin-bottom: 2.25rem;
+        }
+        .sw-accent-bar--responsive {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .sw-contact-card {
+            padding: 1.35rem;
+        }
         .home-header-inner {
             flex-wrap: wrap;
             row-gap: 0.6rem;
@@ -285,228 +765,6 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         }
     }
     `}</style>
-
-    <div className="container my-5 py-2">
-        <h2 className="text-center font-weight-bold my-5">{homeData.topic.head}</h2>
-        <div className="row">
-            <div data-aos="fade-up" data-aos-delay="0" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
-                <div className="about-img">
-                    <FocusEnvironmentIcon />
-                </div>
-                <h4>{homeData.topic.part1}</h4>
-                <p>{homeData.topic.message1}</p>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center mb-4 mb-md-0">
-                <div className="about-img">
-                    <WastedTimeIcon />
-                </div>
-                <h4>{homeData.topic.part2}</h4>
-                <p>{homeData.topic.message2}</p>
-            </div>
-            <div data-aos="fade-up" data-aos-delay="400" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center">
-                <div className="about-img">
-                    <RealtimeReportIcon />
-                </div>
-                <h4>{homeData.topic.part3}</h4>
-                <p>{homeData.topic.message3}</p>
-            </div>
-        </div>
-    </div>
-
-    <div className="jumbotron jumbotron-fluid feature" id="feature-begin">
-        <div className="container my-5">
-            <div className="row justify-content-between text-center text-md-left">
-                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6">
-                    <h2 className="font-weight-bold">{homeData.feature.part1.head}</h2>
-                    <p className="my-4">{homeData.feature.part1.message}<br/>{homeData.feature.part1.detail}</p>
-                    <a href={"/" + language + "/" + homeData.feature.part1.url} className="btn my-4 font-weight-bold atlas-cta cta-blue">{homeData.feature.part1.button}</a>
-                </div>
-                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center mt-4 mt-md-0">
-                    <BlockHarmfulIllustration />
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div className="jumbotron jumbotron-fluid feature" id="feature-mid">
-        <div className="container">
-            <div className="row justify-content-between text-center text-md-left">
-                <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 flex-md-last">
-                    <h2 className="font-weight-bold">{homeData.feature.part2.head}</h2>
-                    <p className="my-4">{homeData.feature.part2.message}<br/>{homeData.feature.part2.detail}</p>
-                    <a href={"/" + language + "/" + homeData.feature.part2.url} className="btn my-4 font-weight-bold atlas-cta cta-blue">{homeData.feature.part2.button}</a>
-                </div>
-                <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center flex-md-first mt-4 mt-md-0">
-                    <CleanStudyIllustration />
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div className="container my-5 py-2" id="price-table">
-        <h2 className="text-center font-weight-bold d-block mb-3"><a href="#price-table">{homeData.payment.title}</a></h2>
-        {/* <div className="toggle d-flex justify-content-center">
-            <div className="toggle-main d-flex align-items-center">
-                <div><span id="monthly">{homeData.payment.monthly}</span> </div>
-                <div className="toggle-btn ml-3 mr-3 mt-3">
-                    <input type="checkbox" className="switch" id="checkbox" />
-                    <label className="sub" id="sub" htmlFor="checkbox">
-                    <div className="circle"></div>
-                    </label>
-                </div>
-                <div> <span id="yearly">{homeData.payment.yearly}</span></div>
-            </div>
-        </div> */}
-        <div className="row">
-            <div data-aos="fade-right" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center py-4 mt-5">
-                <h4 className="my-4">{homeData.payment.free.type}</h4>
-                <p className="font-weight-bold"><span className="display-4 font-weight-bold">{homeData.payment.free.price}</span></p>
-                <p className='font-weight-bold'>(<span id='free-period'>{homeData.payment.monthly}</span>)</p>
-                <ul className="list-unstyled">
-                    <li>{homeData.payment.free.service1}</li>
-                    <li>{homeData.payment.free.service2}</li>
-                    <li>{homeData.payment.free.service3}</li>
-                    <li>{homeData.payment.free.service4}</li>
-                    <li>{homeData.payment.free.service5}</li>
-                    <li>{homeData.payment.free.service6}</li>
-                </ul>
-                <a href={externalUrls.SignUp} className="btn my-4 font-weight-bold atlas-cta cta-ghost">{homeData.payment.free.button}</a>
-            </div>
-            <div data-aos="fade-up" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center py-4 mt-5 rounded" id="price-table__premium">
-            <h4 className="my-4">{homeData.payment.standard.type}</h4>
-                <p className="font-weight-bold"><span id="standard-price" className="display-4 font-weight-bold">{homeData.payment.standard.price}</span></p>
-                <p className='font-weight-bold'>(<span id='standard-period'>{homeData.payment.monthly}</span>)</p>
-                <ul className="list-unstyled">
-                    <li>{homeData.payment.standard.service1}</li>
-                    <li>{homeData.payment.standard.service2}</li>
-                    <li>{homeData.payment.standard.service3}</li>
-                    <li>{homeData.payment.standard.service4}</li>
-                    <li>{homeData.payment.standard.service5}</li>
-                    <li>{homeData.payment.standard.service6}</li>
-                </ul>
-                <a href={externalUrls.SignUp} target="_blank" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.payment.standard.button}</a>
-            </div>
-            <div data-aos="fade-left" data-aos-delay="200" data-aos-duration="1000" data-aos-once="true" className="col-md-4 text-center py-4 mt-5">
-            <h4 className="my-4">{homeData.payment.premium.type}</h4>
-                <p className="font-weight-bold"><span id="preminum-price" className="display-4 font-weight-bold">{homeData.payment.premium.price}</span></p>
-                <p className='font-weight-bold'>(<span id='preminum-period'>{homeData.payment.monthly}</span>)</p>
-                <ul className="list-unstyled">
-                    <li>{homeData.payment.premium.service1}</li>
-                    <li>{homeData.payment.premium.service2}</li>
-                    <li>{homeData.payment.premium.service3}</li>
-                    <li>{homeData.payment.premium.service4}</li>
-                    <li>{homeData.payment.premium.service5}</li>
-                    <li>{homeData.payment.premium.service6}</li>
-                </ul>
-                <a href={externalUrls.SignUp} target="_blank" className="btn my-4 font-weight-bold atlas-cta cta-ghost">{homeData.payment.premium.button}</a>
-            </div>
-        </div>
-    </div>
-
-    <div className="jumbotron jumbotron-fluid" id="contact">
-        <div className="container my-5">
-            <div className="row justify-content-between">
-                <div className="col-md-6 text-white">
-                    <h2 className="font-weight-bold">{homeData.footer.title}</h2>
-                    <p className="my-4">
-                        {homeData.footer.part1}<br/>{homeData.footer.part2}
-                    </p>
-                    <ul className="list-unstyled">
-                        <li>{homeData.footer.part3} : {homeData.footer.company}</li>
-                        <li>{homeData.footer.part4} : {homeData.footer.taxcode}</li>
-                        <li>{homeData.footer.part5} : {homeData.footer.address}</li>
-                        <li>{homeData.footer.part6} : {homeData.footer.email}</li>
-                    </ul>
-                </div>
-                <div className="col-md-6">
-                    <form>
-                    	<div className="row">
-	                        <div className="form-group col-md-6">
-	                            <label htmlFor="name">{homeData.submit.name}</label>
-	                            <input type="text" className="form-control" id="name" />
-	                        </div>
-	                        <div className="form-group col-md-6">
-	                            <label htmlFor="email">{homeData.submit.email}</label>
-	                            <input type="email" className="form-control" id="email" />
-	                        </div>
-	                    </div>
-	                    <div className="form-group">
-	                        <label htmlFor="message">{homeData.submit.message}</label>
-	                        <textarea className="form-control" id="message" rows="3"></textarea>
-	                    </div>
-                        <button type="submit" className="btn font-weight-bold atlas-cta atlas-cta-wide cta-green my-3" id="gocontact">{homeData.submit.button}</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <style jsx>{`
-    #contact {
-        position: relative;
-        overflow: hidden;
-        background-color: #131d33;
-        background-image:
-            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.12), transparent 68%),
-            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.12), transparent 70%),
-            linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-            linear-gradient(145deg, #1b2844 0%, #131d33 55%, #0e1628 100%);
-        background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
-        background-position: center;
-        border-top: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    :global(html[data-theme="dark"]) #contact {
-        background-color: #0b1220;
-        background-image:
-            radial-gradient(ellipse 55% 60% at 15% 25%, rgba(0, 255, 173, 0.1), transparent 68%),
-            radial-gradient(ellipse 50% 60% at 88% 75%, rgba(56, 189, 248, 0.1), transparent 70%),
-            linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-            linear-gradient(145deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
-    }
-    #contact :global(.form-control) {
-        background: rgba(15, 23, 42, 0.45);
-        border: 1px solid rgba(0, 255, 173, 0.45);
-        border-radius: 8px;
-        color: #f8fafc;
-        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-    #contact :global(.form-control:focus) {
-        background: rgba(15, 23, 42, 0.72);
-        border-color: #00ffad;
-        box-shadow: 0 0 0 3px rgba(0, 255, 173, 0.18);
-        color: #ffffff;
-    }
-    `}</style>
-
-    <div className="jumbotron jumbotron-fluid" id="copyright">
-        <div className="container">
-            <div className="row justify-content-between">
-            	<div className="col-md-6 text-white align-self-center text-center text-md-left my-2">
-                    Copyright © 2021-{currentYear} SafeWeb.
-                    <br/>
-                    <a href={"/" + language + "/privacy-policy/"}>Privacy Policy</a>, <a href={"/" + language + "/eula/"}>EULA</a>
-                </div>
-                <div className="col-md-6 align-self-center text-center text-md-right my-2" id="social-media">
-                    <a href="https://www.facebook.com/groups/safewebapp" className="d-inline-block text-center ml-2">
-                        <i className="fa-solid fa-user-group"></i>
-                    </a>
-                    <a href="https://www.facebook.com/safeweb.app.vn" className="d-inline-block text-center ml-2">
-                        <i className="fa-brands fa-facebook-f"></i>
-                    </a>
-                    <a href="https://x.com/SafeWeb_app" className="d-inline-block text-center ml-2">
-                        <i className="fa-brands fa-x-twitter"></i>
-                    </a>
-                    <a href="https://www.youtube.com/channel/UC9t4hpAS5jSzPfD2JIIEvrw" className="d-inline-block text-center ml-2">
-                        <i className="fa-brands fa-youtube"></i>
-                    </a>
-                    <a href="mailto:qa@safeweb.app" className="d-inline-block text-center ml-2">
-                        <i className="fa-solid fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
     </div>
     )
 }
