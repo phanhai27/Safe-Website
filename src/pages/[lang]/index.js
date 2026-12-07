@@ -4,15 +4,151 @@ import { getAllLanguageSlugs, getLanguage } from '../../lib/lang';
 import LanguageMenu from '../../components/LanguageMenu';
 import SiteLogo from '../../components/SiteLogo';
 import ThemeToggle from '../../components/ThemeToggle';
-import HeroIllustration from '../../components/HeroIllustration';
 import { FocusEnvironmentIcon, WastedTimeIcon, RealtimeReportIcon } from '../../components/FeatureIcons';
-import { BlockHarmfulIllustration, CleanStudyIllustration } from '../../components/FeatureIllustrations';
 import { reCaptchaScript } from '../../lib/googleRecaptcha'
 import ENV from '../../../env.json'
+
+const CONTACT_MESSAGES = {
+    vi: {
+        nameRequired: "Vui lòng nhập họ và tên.",
+        emailRequired: "Vui lòng nhập địa chỉ email.",
+        emailInvalid: "Địa chỉ email không đúng định dạng.",
+        messageRequired: "Vui lòng nhập nội dung.",
+        recaptchaError: "Không thể xác thực bảo mật, vui lòng tải lại trang và thử lại.",
+        networkError: "Không thể kết nối máy chủ, vui lòng thử lại sau.",
+        sending: "Đang gửi...",
+    },
+    en: {
+        nameRequired: "Please enter your name.",
+        emailRequired: "Please enter your email address.",
+        emailInvalid: "Please enter a valid email address.",
+        messageRequired: "Please enter your message.",
+        recaptchaError: "Security verification unavailable. Please reload and try again.",
+        networkError: "Could not reach server, please try again later.",
+        sending: "Sending...",
+    },
+    zh: {
+        nameRequired: "请输入您的姓名。",
+        emailRequired: "请输入您的电子邮箱地址。",
+        emailInvalid: "电子邮箱格式不正确。",
+        messageRequired: "请输入留言内容。",
+        recaptchaError: "安全验证暂不可用，请刷新页面后重试。",
+        networkError: "无法连接服务器，请稍后再试。",
+        sending: "发送中...",
+    },
+    ja: {
+        nameRequired: "お名前を入力してください。",
+        emailRequired: "メールアドレスを入力してください。",
+        emailInvalid: "正しいメールアドレス形式で入力してください。",
+        messageRequired: "お問い合わせ内容を入力してください。",
+        recaptchaError: "セキュリティ認証が利用できません。ページを再読み込みして再試行してください。",
+        networkError: "サーバーに接続できませんでした。しばらくしてからもう一度お試しください。",
+        sending: "送信中...",
+    },
+};
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function IndexPage({ language, homeData, externalUrls, buildYear }) {
     const adminLang = language !== "vi" ? "en" : "vi";
     const [currentYear, setCurrentYear] = React.useState(buildYear || 2026);
+    const [contactForm, setContactForm] = React.useState({ name: "", email: "", message: "" });
+    const [contactErrors, setContactErrors] = React.useState({ name: "", email: "", message: "" });
+    const [contactStatus, setContactStatus] = React.useState({ type: null, message: "" });
+    const [isSubmitting, setIsSubmitting] = React.useState(false);
+
+    const validationMsg = CONTACT_MESSAGES[language] || CONTACT_MESSAGES.en;
+
+    const validateField = (field, value) => {
+        const trimmed = value.trim();
+        if (field === "name") {
+            return trimmed ? "" : validationMsg.nameRequired;
+        }
+        if (field === "email") {
+            if (!trimmed) return validationMsg.emailRequired;
+            return EMAIL_REGEX.test(trimmed) ? "" : validationMsg.emailInvalid;
+        }
+        if (field === "message") {
+            return trimmed ? "" : validationMsg.messageRequired;
+        }
+        return "";
+    };
+
+    const handleFieldChange = (field) => (e) => {
+        const value = e.target.value;
+        setContactForm((prev) => ({ ...prev, [field]: value }));
+        if (contactErrors[field]) {
+            setContactErrors((prev) => ({ ...prev, [field]: "" }));
+        }
+        if (contactStatus.type === "error") {
+            setContactStatus({ type: null, message: "" });
+        }
+    };
+
+    const handleFieldBlur = (field) => (e) => {
+        const error = validateField(field, e.target.value);
+        setContactErrors((prev) => ({ ...prev, [field]: error }));
+    };
+
+    const handleContactSubmit = (e) => {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        const nextErrors = {
+            name: validateField("name", contactForm.name),
+            email: validateField("email", contactForm.email),
+            message: validateField("message", contactForm.message),
+        };
+        setContactErrors(nextErrors);
+
+        const firstInvalidField = ["name", "email", "message"].find((field) => nextErrors[field]);
+        if (firstInvalidField) {
+            setContactStatus({ type: null, message: "" });
+            document.getElementById(firstInvalidField)?.focus();
+            return;
+        }
+
+        if (!window.grecaptcha) {
+            setContactStatus({ type: "error", message: validationMsg.recaptchaError });
+            return;
+        }
+
+        setIsSubmitting(true);
+        setContactStatus({ type: null, message: "" });
+
+        window.grecaptcha.ready(() => {
+            window.grecaptcha.execute(ENV.RECAPTCHA_KEY, { action: "contact" }).then((token) => {
+                const formData = {
+                    fullname: contactForm.name.trim(),
+                    email: contactForm.email.trim(),
+                    message: contactForm.message.trim(),
+                    token: token,
+                };
+                return fetch("/api/v1/website/contact/submit", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json; charset=utf-8" },
+                    body: JSON.stringify(formData),
+                })
+                .then((res) => {
+                    if (!res.ok) throw new Error("Request failed");
+                    return res.json();
+                })
+                .then((data) => {
+                    if (data.error == 0) {
+                        setContactStatus({ type: "success", message: data.message || "Success" });
+                        setContactForm({ name: "", email: "", message: "" });
+                        setContactErrors({ name: "", email: "", message: "" });
+                    } else {
+                        setContactStatus({ type: "error", message: data.message || validationMsg.networkError });
+                    }
+                });
+            }).catch(() => {
+                setContactStatus({ type: "error", message: validationMsg.networkError });
+            }).finally(() => {
+                setIsSubmitting(false);
+            });
+        });
+    };
 
     React.useEffect(() => {
         document.body.classList.remove('single', 'is-preload');
@@ -27,61 +163,6 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         aoScript.onload = () => {
             if (window.AOS) {
                 window.AOS.init({});
-            }
-        };
-
-        const renderFormAlert = (className, text) => {
-            const formEl = document.querySelector("form");
-            if (!formEl) return;
-            const alertDiv = document.createElement("div");
-            alertDiv.className = className;
-            alertDiv.textContent = text;
-            formEl.replaceChildren(alertDiv);
-        };
-
-        const submitBtn = document.getElementById("gocontact");
-        const handleContactClick = (e) => {
-            e.preventDefault();
-            if (!window.grecaptcha) return;
-
-            window.grecaptcha.ready(function() {
-                window.grecaptcha.execute(ENV.RECAPTCHA_KEY, {action: 'contact'}).then(function(token) {
-                    const formData = {
-                        fullname: document.getElementById("name")?.value || "",
-                        email: document.getElementById("email")?.value || "",
-                        message: document.getElementById("message")?.value || "",
-                        token: token,
-                    };
-                    fetch("/api/v1/website/contact/submit", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json; charset=utf-8" },
-                        body: JSON.stringify(formData),
-                    })
-                    .then((res) => {
-                        if (!res.ok) throw new Error("Request failed");
-                        return res.json();
-                    })
-                    .then((data) => {
-                        if (data.error == 0) {
-                            renderFormAlert("alert alert-success", data.message || "");
-                        } else {
-                            renderFormAlert("alert alert-danger", data.message || "");
-                        }
-                    })
-                    .catch(() => {
-                        renderFormAlert("alert alert-danger", "Could not reach server, please try again later.");
-                    });
-                });
-            });
-        };
-
-        if (submitBtn) {
-            submitBtn.addEventListener("click", handleContactClick);
-        }
-
-        return () => {
-            if (submitBtn) {
-                submitBtn.removeEventListener("click", handleContactClick);
             }
         };
     }, [])
@@ -161,7 +242,15 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <a href={"/" + language + "/download"} target="_blank" data-aos="fade" data-aos-easing="linear" data-aos-duration="1000" data-aos-once="true" className="btn my-4 font-weight-bold atlas-cta cta-green">{homeData.header.button3}</a>
                 </div>
                 <div className="col-lg-5 mt-4 mt-lg-0" data-aos="fade-left" data-aos-duration="1000" data-aos-once="true">
-                    <HeroIllustration />
+                    <img
+                        src="/static/img/hero-safe-internet.webp"
+                        alt={homeData.header.part1}
+                        width={960}
+                        height={717}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="sw-hero-media mx-auto d-block"
+                    />
                 </div>
             </div>
         </div>
@@ -219,7 +308,15 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <a href={"/" + language + "/" + homeData.feature.part1.url} className="btn mt-2 font-weight-bold atlas-cta cta-blue">{homeData.feature.part1.button}</a>
                 </div>
                 <div data-aos="fade-left" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center mt-5 mt-md-0">
-                    <BlockHarmfulIllustration />
+                    <img
+                        src="/static/img/safe-kid-shield.webp"
+                        alt={homeData.feature.part1.head}
+                        width={960}
+                        height={644}
+                        loading="lazy"
+                        decoding="async"
+                        className="sw-feature-media mx-auto d-block"
+                    />
                 </div>
             </div>
         </div>
@@ -239,7 +336,15 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                     <a href={"/" + language + "/" + homeData.feature.part2.url} className="btn mt-2 font-weight-bold atlas-cta cta-blue">{homeData.feature.part2.button}</a>
                 </div>
                 <div data-aos="fade-right" data-aos-duration="1000" data-aos-once="true" className="col-md-6 align-self-center flex-md-first mt-5 mt-md-0">
-                    <CleanStudyIllustration />
+                    <img
+                        src="/static/img/kid-focus-study.webp"
+                        alt={homeData.feature.part2.head}
+                        width={960}
+                        height={644}
+                        loading="lazy"
+                        decoding="async"
+                        className="sw-feature-media mx-auto d-block"
+                    />
                 </div>
             </div>
         </div>
@@ -330,22 +435,82 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                 </div>
                 <div className="col-md-6">
                     <div className="sw-contact-card">
-                        <form>
+                        <form noValidate onSubmit={handleContactSubmit}>
+                            {contactStatus.message && (
+                                <div
+                                    role="alert"
+                                    className={`sw-form-alert ${contactStatus.type === "success" ? "sw-form-alert--success" : "sw-form-alert--error"}`}
+                                >
+                                    {contactStatus.message}
+                                </div>
+                            )}
                             <div className="row">
                                 <div className="form-group col-md-6">
-                                    <label htmlFor="name">{homeData.submit.name}</label>
-                                    <input type="text" className="form-control" id="name" />
+                                    <label htmlFor="name">
+                                        {homeData.submit.name} <span className="sw-required-star" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        className={`form-control${contactErrors.name ? " sw-input-error" : ""}`}
+                                        id="name"
+                                        required
+                                        value={contactForm.name}
+                                        onChange={handleFieldChange("name")}
+                                        onBlur={handleFieldBlur("name")}
+                                        aria-invalid={Boolean(contactErrors.name)}
+                                        aria-describedby={contactErrors.name ? "name-error" : undefined}
+                                    />
+                                    {contactErrors.name && (
+                                        <p id="name-error" className="sw-field-error" role="alert">{contactErrors.name}</p>
+                                    )}
                                 </div>
                                 <div className="form-group col-md-6">
-                                    <label htmlFor="email">{homeData.submit.email}</label>
-                                    <input type="email" className="form-control" id="email" />
+                                    <label htmlFor="email">
+                                        {homeData.submit.email} <span className="sw-required-star" aria-hidden="true">*</span>
+                                    </label>
+                                    <input
+                                        type="email"
+                                        className={`form-control${contactErrors.email ? " sw-input-error" : ""}`}
+                                        id="email"
+                                        required
+                                        value={contactForm.email}
+                                        onChange={handleFieldChange("email")}
+                                        onBlur={handleFieldBlur("email")}
+                                        aria-invalid={Boolean(contactErrors.email)}
+                                        aria-describedby={contactErrors.email ? "email-error" : undefined}
+                                    />
+                                    {contactErrors.email && (
+                                        <p id="email-error" className="sw-field-error" role="alert">{contactErrors.email}</p>
+                                    )}
                                 </div>
                             </div>
                             <div className="form-group">
-                                <label htmlFor="message">{homeData.submit.message}</label>
-                                <textarea className="form-control" id="message" rows="4"></textarea>
+                                <label htmlFor="message">
+                                    {homeData.submit.message} <span className="sw-required-star" aria-hidden="true">*</span>
+                                </label>
+                                <textarea
+                                    className={`form-control${contactErrors.message ? " sw-input-error" : ""}`}
+                                    id="message"
+                                    rows="4"
+                                    required
+                                    value={contactForm.message}
+                                    onChange={handleFieldChange("message")}
+                                    onBlur={handleFieldBlur("message")}
+                                    aria-invalid={Boolean(contactErrors.message)}
+                                    aria-describedby={contactErrors.message ? "message-error" : undefined}
+                                ></textarea>
+                                {contactErrors.message && (
+                                    <p id="message-error" className="sw-field-error" role="alert">{contactErrors.message}</p>
+                                )}
                             </div>
-                            <button type="submit" className="btn font-weight-bold atlas-cta atlas-cta-wide cta-green mt-2" id="gocontact">{homeData.submit.button}</button>
+                            <button
+                                type="submit"
+                                className="btn font-weight-bold atlas-cta atlas-cta-wide cta-green mt-2"
+                                id="gocontact"
+                                disabled={isSubmitting}
+                            >
+                                {isSubmitting ? validationMsg.sending : homeData.submit.button}
+                            </button>
                         </form>
                     </div>
                 </div>
@@ -495,7 +660,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             linear-gradient(135deg, #0f172a 0%, #0d1629 55%, #09101d 100%);
     }
     #banner h1 {
-        font-size: clamp(2.1rem, 3.6vw, 3.4rem);
+        font-size: clamp(2rem, 3.15vw, 3.05rem);
         line-height: 1.22;
         letter-spacing: -0.015em;
     }
@@ -503,6 +668,14 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         color: rgba(226, 232, 240, 0.9) !important;
         line-height: 1.68;
         max-width: 560px;
+    }
+    .sw-hero-media {
+        width: 100%;
+        max-width: 480px;
+        height: auto;
+        border-radius: 22px;
+        border: 1px solid rgba(0, 255, 173, 0.22);
+        box-shadow: 0 24px 56px rgba(2, 6, 23, 0.55);
     }
 
     /* ===== Key Features Cards ===== */
@@ -542,6 +715,18 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         font-size: 1.03rem;
         line-height: 1.75;
         color: var(--sw-feature-text, #475569);
+    }
+    .sw-feature-media {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        border-radius: 20px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        box-shadow: 0 20px 44px rgba(15, 23, 42, 0.16);
+    }
+    :global(html[data-theme="dark"]) .sw-feature-media {
+        border: 1px solid rgba(0, 255, 173, 0.22);
+        box-shadow: 0 24px 52px rgba(2, 6, 23, 0.6);
     }
 
     /* ===== Pricing Cards ===== */
@@ -679,6 +864,42 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         border-color: #00ffad;
         box-shadow: 0 0 0 3px rgba(0, 255, 173, 0.18);
         color: #ffffff;
+    }
+    #contact :global(.form-control.sw-input-error) {
+        border-color: #f87171 !important;
+        box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.18);
+    }
+    #contact :global(.form-control.sw-input-error:focus) {
+        border-color: #f87171 !important;
+        box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.25);
+    }
+    .sw-required-star {
+        color: #f87171;
+        margin-left: 2px;
+    }
+    .sw-field-error {
+        color: #fca5a5 !important;
+        font-size: 0.82rem;
+        font-weight: 500;
+        margin: 0.35rem 0 0;
+        line-height: 1.4;
+    }
+    .sw-form-alert {
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 1.1rem;
+    }
+    .sw-form-alert--success {
+        background: rgba(0, 255, 173, 0.14);
+        border: 1px solid rgba(0, 255, 173, 0.45);
+        color: #a7f3d0;
+    }
+    .sw-form-alert--error {
+        background: rgba(239, 68, 68, 0.16);
+        border: 1px solid rgba(248, 113, 113, 0.45);
+        color: #fecaca;
     }
 
     /* ===== Footer ===== */
