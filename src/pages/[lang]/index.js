@@ -58,6 +58,8 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function IndexPage({ language, homeData, externalUrls, buildYear }) {
     const adminLang = language !== "vi" ? "en" : "vi";
+    const pageRef = React.useRef(null);
+    const headerRef = React.useRef(null);
     const [currentYear, setCurrentYear] = React.useState(buildYear || 2026);
     const [contactForm, setContactForm] = React.useState({ name: "", email: "", message: "" });
     const [contactErrors, setContactErrors] = React.useState({ name: "", email: "", message: "" });
@@ -195,12 +197,32 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         }
     }, [])
 
+    React.useEffect(() => {
+        const pageEl = pageRef.current;
+        const headerEl = headerRef.current;
+        if (!pageEl || !headerEl) return undefined;
+
+        const syncHeaderHeight = () => {
+            pageEl.style.setProperty('--sw-header-height', `${headerEl.offsetHeight}px`);
+        };
+        syncHeaderHeight();
+
+        if (typeof window.ResizeObserver === 'function') {
+            const resizeObserver = new window.ResizeObserver(syncHeaderHeight);
+            resizeObserver.observe(headerEl);
+            return () => resizeObserver.disconnect();
+        }
+
+        window.addEventListener('resize', syncHeaderHeight);
+        return () => window.removeEventListener('resize', syncHeaderHeight);
+    }, []);
+
     const pageUrl = ENV.BASE_URL + "/" + language + "/";
     const ogImageUrl = ENV.BASE_URL + homeData.meta.image;
     const ogLocale = OG_LOCALES[language] || "en_US";
 
     return (
-      <div className="home-page">
+      <div className="home-page" ref={pageRef}>
         <Head>
             <meta charSet="UTF-8" />
             <title>{homeData.title}</title>
@@ -238,7 +260,7 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
             <link rel="stylesheet" href="/static/css/aos.css"></link>
         </Head>
 
-    <div className="top-lighthouse">
+    <div className="top-lighthouse" ref={headerRef}>
     <header className="px-3 px-md-5 py-2">
         <div className="home-header-inner">
             <div className="logo-img">
@@ -587,13 +609,19 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
     <style jsx>{`
     .home-page {
         width: 100%;
+        padding-top: var(--sw-header-height, 81px);
+    }
+    .home-page > :global(section),
+    .home-page > :global(footer) {
         overflow-x: clip;
     }
 
-    /* ===== Sticky Header ===== */
+    /* ===== Fixed Header ===== */
     .top-lighthouse {
-        position: sticky;
+        position: fixed;
         top: 0;
+        left: 0;
+        right: 0;
         z-index: 100;
         background: var(--sw-header-bg, #26314a);
         transform: translateZ(0);
@@ -981,6 +1009,9 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         }
     }
     @media screen and (max-width: 767.98px) {
+        .home-page {
+            padding-top: var(--sw-header-height, 118px);
+        }
         .sw-section,
         .sw-pricing-section {
             padding: 3.5rem 0 !important;
