@@ -17,6 +17,11 @@ const CONTACT_MESSAGES = {
         recaptchaError: "Không thể xác thực bảo mật, vui lòng tải lại trang và thử lại.",
         networkError: "Không thể kết nối máy chủ, vui lòng thử lại sau.",
         sending: "Đang gửi...",
+        recaptchaNoticePrefix: "Trang web được bảo vệ bởi reCAPTCHA và tuân theo ",
+        privacyPolicy: "Chính sách quyền riêng tư",
+        recaptchaNoticeAnd: " cùng ",
+        termsOfService: "Điều khoản dịch vụ",
+        recaptchaNoticeSuffix: " của Google.",
     },
     en: {
         nameRequired: "Please enter your name.",
@@ -26,6 +31,11 @@ const CONTACT_MESSAGES = {
         recaptchaError: "Security verification unavailable. Please reload and try again.",
         networkError: "Could not reach server, please try again later.",
         sending: "Sending...",
+        recaptchaNoticePrefix: "This site is protected by reCAPTCHA and the Google ",
+        privacyPolicy: "Privacy Policy",
+        recaptchaNoticeAnd: " and ",
+        termsOfService: "Terms of Service",
+        recaptchaNoticeSuffix: " apply.",
     },
     zh: {
         nameRequired: "请输入您的姓名。",
@@ -35,6 +45,11 @@ const CONTACT_MESSAGES = {
         recaptchaError: "安全验证暂不可用，请刷新页面后重试。",
         networkError: "无法连接服务器，请稍后再试。",
         sending: "发送中...",
+        recaptchaNoticePrefix: "本网站受 reCAPTCHA 保护，适用 Google 的",
+        privacyPolicy: "隐私政策",
+        recaptchaNoticeAnd: "和",
+        termsOfService: "服务条款",
+        recaptchaNoticeSuffix: "。",
     },
     ja: {
         nameRequired: "お名前を入力してください。",
@@ -44,6 +59,11 @@ const CONTACT_MESSAGES = {
         recaptchaError: "セキュリティ認証が利用できません。ページを再読み込みして再試行してください。",
         networkError: "サーバーに接続できませんでした。しばらくしてからもう一度お試しください。",
         sending: "送信中...",
+        recaptchaNoticePrefix: "このサイトは reCAPTCHA によって保護されており、Google の",
+        privacyPolicy: "プライバシーポリシー",
+        recaptchaNoticeAnd: "および",
+        termsOfService: "利用規約",
+        recaptchaNoticeSuffix: "が適用されます。",
     },
 };
 
@@ -560,6 +580,17 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
                             >
                                 {isSubmitting ? validationMsg.sending : homeData.submit.button}
                             </button>
+                            <p className="sw-recaptcha-notice">
+                                {validationMsg.recaptchaNoticePrefix}
+                                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+                                    {validationMsg.privacyPolicy}
+                                </a>
+                                {validationMsg.recaptchaNoticeAnd}
+                                <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">
+                                    {validationMsg.termsOfService}
+                                </a>
+                                {validationMsg.recaptchaNoticeSuffix}
+                            </p>
                         </form>
                     </div>
                 </div>
@@ -965,6 +996,20 @@ function IndexPage({ language, homeData, externalUrls, buildYear }) {
         background: rgba(239, 68, 68, 0.16);
         border: 1px solid rgba(248, 113, 113, 0.45);
         color: #fecaca;
+    }
+    .sw-recaptcha-notice {
+        margin: 0.75rem 0 0;
+        font-size: 0.75rem;
+        line-height: 1.5;
+        color: rgba(203, 213, 225, 0.78);
+        text-align: center;
+    }
+    .sw-recaptcha-notice a {
+        color: #00ffad;
+        text-decoration: underline;
+    }
+    .sw-recaptcha-notice a:hover {
+        color: #6ee7b7;
     }
 
     /* ===== Footer ===== */

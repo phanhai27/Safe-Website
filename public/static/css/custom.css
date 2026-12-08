@@ -185,3 +185,10 @@ button {
         padding: 1.5rem 1rem;
     }
 }
+
+/********** reCAPTCHA badge **********/
+.grecaptcha-badge {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
